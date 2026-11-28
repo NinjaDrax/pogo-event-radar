@@ -22,9 +22,9 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 a{color:inherit}
 button:focus,a:focus{outline:none}
 button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-button,.ev,.banner,.tile,.chip,.tzbtn{transition:transform .18s cubic-bezier(.2,.9,.3,1.2),background-color .2s,color .2s,opacity .2s}
-@media (hover:hover){.ev:hover,.banner:hover{transform:translateY(-2px)}}
-.ev:active,.banner:active{transform:scale(.975)}
+button,.ev,.banner,.tile,.chip,.tzbtn,.pk{transition:transform .18s cubic-bezier(.2,.9,.3,1.2),background-color .2s,color .2s,opacity .2s}
+@media (hover:hover){.ev:hover,.banner:hover,.pk:hover{transform:translateY(-2px)}}
+.ev:active,.banner:active,.pk:active{transform:scale(.975)}
 button:active,.tile:active{transform:scale(.92)}
 .app{max-width:480px;margin:0 auto;padding:22px 16px 120px;min-height:100vh}
 .app.enter{animation:enter .32s cubic-bezier(.2,.8,.2,1)}
@@ -153,6 +153,27 @@ select{width:100%;margin-top:10px;font-family:inherit;font-size:14px;padding:10p
 .tchip.live{background:#DDF5E6;color:#1B6B3A}
 .tchip.soon{background:#EAE6FB;color:#34296B}
 .tchip.new{background:#FFE3CF;color:#6B3410}
+/* pokémon page */
+.pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pk{background:#fff;border-radius:22px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:7px;cursor:pointer;min-width:0}
+.pk .top{display:flex;align-items:center;gap:8px;min-width:0}
+.pk .nm{font-size:14px;font-weight:600;line-height:1.2;margin-bottom:3px}
+.pk .sm{font-size:11.5px;color:var(--mut);line-height:1.3}
+.ty{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:999px;text-transform:capitalize;color:var(--ink);margin:0 3px 3px 0;white-space:nowrap}
+.ty i{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.ty.mvn{text-transform:none;font-size:12px;padding:3px 9px}
+.rk3{display:flex;gap:4px;flex-wrap:wrap}
+.rkc{font-size:10.5px;padding:2px 7px;border-radius:999px;background:var(--bg);white-space:nowrap}
+.rkn{width:22px;font-size:12.5px;font-weight:600;color:var(--mut);text-align:center;flex-shrink:0}
+.bar{height:4px;border-radius:4px;background:var(--bg);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:4px}
+.cnum{text-align:right;font-size:10.5px;color:var(--mut);flex-shrink:0;line-height:1.2;min-width:38px}
+.cnum b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+.mv{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #F0EAE0;font-size:13.5px}
+.tl + .mv{border-top:none}
+.mv .sm{margin-left:auto;font-size:11px;color:var(--mut);text-align:right;line-height:1.35;flex-shrink:0}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mini b{display:block;font-size:16px;font-weight:600;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -162,11 +183,11 @@ select{width:100%;margin-top:10px;font-family:inherit;font-size:14px;padding:10p
   <button data-act="home" aria-label="Home"><i class="ti ti-home"></i></button>
   <button data-act="places" aria-label="My locations"><i class="ti ti-map-pin"></i></button>
   <button class="mid" data-act="sub" aria-label="Subscribe to calendar"><i class="ti ti-bell"></i></button>
-  <button data-act="tz" aria-label="Time zone"><i class="ti ti-world"></i></button>
+  <button data-act="poke" aria-label="Pokémon"><i class="ti ti-pokeball"></i></button>
   <button data-act="settings" aria-label="Settings"><i class="ti ti-settings"></i></button>
 </nav>
 <script>
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D = 864e5;
@@ -592,6 +613,280 @@ function renderDetail(e) {
     <button class="btn" data-act="sub" style="background:#fff;padding:13px"><i class="ti ti-calendar-plus"></i>All events</button></div>`;
 }
 
+/* ---------- Pokémon page: raid bosses, rankings, best moves, counters ---------- */
+const TYPES = ['normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
+const TC = { normal: '#A8A77A', fire: '#EE8130', water: '#6390F0', electric: '#F7D02C', grass: '#7AC74C', ice: '#96D9D6', fighting: '#C22E28', poison: '#A33EA1', ground: '#E2BF65', flying: '#A98FF3', psychic: '#F95587', bug: '#A6B91A', rock: '#B6A136', ghost: '#735797', dragon: '#6F35FC', dark: '#705746', steel: '#B7B7CE', fairy: '#D685AD' };
+// attacking type → [super effective, not very effective, no effect]
+const CHART_SRC = {
+  normal: ['', 'rock steel', 'ghost'], fire: ['grass ice bug steel', 'fire water rock dragon', ''],
+  water: ['fire ground rock', 'water grass dragon', ''], electric: ['water flying', 'electric grass dragon', 'ground'],
+  grass: ['water ground rock', 'fire grass poison flying bug dragon steel', ''], ice: ['grass ground flying dragon', 'fire water ice steel', ''],
+  fighting: ['normal ice rock dark steel', 'poison flying psychic bug fairy', 'ghost'], poison: ['grass fairy', 'poison ground rock ghost', 'steel'],
+  ground: ['fire electric poison rock steel', 'grass bug', 'flying'], flying: ['grass fighting bug', 'electric rock steel', ''],
+  psychic: ['fighting poison', 'psychic steel', 'dark'], bug: ['grass psychic dark', 'fire fighting poison flying ghost steel fairy', ''],
+  rock: ['fire ice flying bug', 'fighting ground steel', ''], ghost: ['psychic ghost', 'dark', 'normal'],
+  dragon: ['dragon', 'steel', 'fairy'], dark: ['psychic ghost', 'fighting dark fairy', ''],
+  steel: ['ice rock fairy', 'fire water electric steel', ''], fairy: ['fighting dragon dark', 'fire poison steel', '']
+};
+const CHART = Object.fromEntries(Object.entries(CHART_SRC).map(([k, v]) => [k, v.map(s => new Set(s.split(' ').filter(Boolean)))]));
+function eff(a, defTypes) {
+  const c = CHART[a]; if (!c) return 1;
+  let m = 1;
+  for (const d of defTypes) m *= c[0].has(d) ? 1.6 : c[2].has(d) ? 0.390625 : c[1].has(d) ? 0.625 : 1;
+  return m;
+}
+const CPM = { 40: 0.7903, 50: 0.8403 };
+const N_DEF = 160; // a typical raid boss's defence, used for neutral rankings
+const tierCpm = t => /1[- ]?star/i.test(t || '') ? 0.5974 : /3[- ]?star/i.test(t || '') ? 0.73 : 0.79;
+const LG = [['g', 'Great League', 'GL'], ['u', 'Ultra League', 'UL'], ['m', 'Master League', 'ML']];
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const fmtE = e => +e.toFixed(2);
+const normQ = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+let DEX = null, dexState = 'idle', pq = '', pkShow = 15, cameFromPk = false;
+let pkOpts = LS.get('pkOpts', { lvl: 40, shadow: true, mega: true });
+let rankCache = null;
+const ctrCache = new Map();
+
+function prepDex(j) {
+  const mv = {};
+  for (const [id, m] of Object.entries(j.moves || {})) mv[id] = { id, ...m };
+  const byId = new Map(), raidImg = new Map();
+  for (const r of j.raids || []) if (r.id && r.image && !raidImg.has(r.id)) raidImg.set(r.id, r.image);
+  const mons = (j.mons || []).filter(m => m.s && m.t?.length);
+  for (const m of mons) {
+    m._f = (m.f || []).map(id => mv[id]).filter(x => x && x.f && x.d > 0);
+    m._c = (m.c || []).map(id => mv[id]).filter(x => x && !x.f && x.d > 0 && x.e > 0 && x.id !== 'FRUSTRATION');
+    m._q = normQ(m.n);
+    byId.set(m.id, m);
+  }
+  return { ...j, mons, mv, byId, raidImg };
+}
+async function loadDex() {
+  dexState = 'loading';
+  try {
+    const r = await fetch('data/pokedex.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    DEX = prepDex(await r.json());
+    rankCache = null; ctrCache.clear();
+    dexState = 'ready';
+  } catch { dexState = 'error'; }
+  if (document.activeElement?.id === 'pksearch') {
+    const res = $('#pkres'), body = $('#pkbody');
+    if (res) res.innerHTML = pkResults();
+    if (body) body.innerHTML = pkBody();
+  } else render();
+}
+function dexStatus() {
+  if (dexState === 'error') return `<div class="empty" style="margin-top:14px">Couldn't load Pokémon data. If this is a new install, run the GitHub Action once so it creates data/pokedex.json.<br><br><button class="btn dark" data-act="pkretry">Try again</button></div>`;
+  return `<div class="empty" style="margin-top:14px">Loading Pokémon data…</div>`;
+}
+
+const monTh = m => ({ bg: (TC[m.t[0]] || '#CCCCCC') + '33', fg: '#1E1E1E' });
+const monPic = m => ({ name: m.n, image: DEX.raidImg.get(m.id) || (m.dex ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.dex}.png` : '') });
+const typeChips = types => types.map(t => `<span class="ty" style="background:${TC[t]}2E"><i style="background:${TC[t]}"></i>${t}</span>`).join('');
+const isElite = (mv, A) => !!A?.el?.includes(mv.id);
+const mvChip = (mv, A) => mv ? `<span class="ty mvn" style="background:${TC[mv.t] || '#ccc'}2E"><i style="background:${TC[mv.t] || '#ccc'}"></i>${esc(mv.n)}${isElite(mv, A) ? ' ★' : ''}</span>` : '';
+const mvName = (mv, A) => esc(mv.n) + (isElite(mv, A) ? ' ★' : '');
+const cpOf = (m, cpm) => Math.max(10, Math.floor((m.s[0] + 15) * Math.sqrt(m.s[1] + 15) * Math.sqrt(m.s[2] + 15) * cpm * cpm / 10));
+
+// Battle maths: perfect IVs, no weather, no friendship
+function atkStats(m, cpm) {
+  return { a: (m.s[0] + 15) * cpm * (m.sh ? 1.2 : 1), d: (m.s[1] + 15) * cpm * (m.sh ? 5 / 6 : 1), h: Math.floor((m.s[2] + 15) * cpm) };
+}
+const hit = (mv, atk, def, atkT, defT) => Math.floor(0.5 * mv.p * atk / def * (atkT.includes(mv.t) ? 1.2 : 1) * eff(mv.t, defT)) + 1;
+// DPS / TDO for one fast + charged pair (GamePress-style formula). y = damage per second taken from the boss.
+function cycle(F, C, A, as, dDef, dT, y) {
+  const dF = hit(F, as.a, dDef, A.t, dT), dC = hit(C, as.a, dDef, A.t, dT);
+  const tF = F.d / 1000, tC = C.d / 1000, fd = dF / tF, fe = F.e / tF, cd = dC / tC, ce = C.e / tC;
+  let dps = (fd * ce + cd * fe) / (ce + fe) + (cd - fd) / (ce + fe) * (0.5 - (0.5 * C.e + 0.5 * F.e) / as.h) * y;
+  if (!(dps > fd)) dps = fd;
+  const tdo = dps * as.h / y;
+  return { F, C, dps, tdo, score: dps * dps * dps * tdo };
+}
+// How hard the boss hits this attacker, averaged over the boss's possible movesets
+function bossDps(B, bs, A, as) {
+  let s = 0, n = 0;
+  for (const F of B._f) for (const C of B._c) {
+    const nF = Math.max(1, C.e / (2 * Math.max(F.e, 1)));
+    s += (nF * hit(F, bs.a, as.d, B.t, A.t) + hit(C, bs.a, as.d, B.t, A.t)) / (nF * (F.d / 1000 + 2) + C.d / 1000 + 2);
+    n++;
+  }
+  return n ? s / n : 900 / as.d;
+}
+function movesets(A, as, dDef, dT, y) {
+  const out = [];
+  for (const F of A._f) for (const C of A._c) out.push(cycle(F, C, A, as, dDef, dT, y));
+  return out.sort((a, b) => b.score - a.score);
+}
+// Neutral PvE rankings: overall, and per type (fast + charged move of that type)
+function pveRanks() {
+  if (rankCache?.lvl === pkOpts.lvl) return rankCache;
+  const cpm = CPM[pkOpts.lvl], all = [], type = {};
+  for (const A of DEX.mons) {
+    const as = atkStats(A, cpm), y = 900 / as.d;
+    let best = null; const bt = {};
+    for (const F of A._f) for (const C of A._c) {
+      const r = cycle(F, C, A, as, N_DEF, [], y);
+      if (!best || r.score > best.score) best = r;
+      if (F.t === C.t && (!bt[C.t] || r.score > bt[C.t].score)) bt[C.t] = r;
+    }
+    if (best) all.push({ A, r: best });
+    for (const [t, r] of Object.entries(bt)) (type[t] ||= []).push({ A, r });
+  }
+  const toMap = l => { l.sort((a, b) => b.r.score - a.r.score); return new Map(l.map((x, i) => [x.A.id, i + 1])); };
+  rankCache = { lvl: pkOpts.lvl, all: toMap(all), allN: all.length, type: {}, typeN: {} };
+  for (const t in type) { rankCache.type[t] = toMap(type[t]); rankCache.typeN[t] = type[t].length; }
+  return rankCache;
+}
+function bestType(A) {
+  const R = pveRanks();
+  let b = null;
+  for (const t in R.type) { const r = R.type[t].get(A.id); if (r && (!b || r < b.r)) b = { t, r }; }
+  return b;
+}
+function counters(B, tier) {
+  const k = [B.id, tier, pkOpts.lvl, pkOpts.shadow, pkOpts.mega].join('|');
+  if (ctrCache.has(k)) return ctrCache.get(k);
+  const bc = tierCpm(tier), bs = { a: (B.s[0] + 15) * bc, d: (B.s[1] + 15) * bc }, cpm = CPM[pkOpts.lvl], out = [];
+  for (const A of DEX.mons) {
+    if ((A.sh && !pkOpts.shadow) || (A.mg && !pkOpts.mega) || !A._f.length || !A._c.length) continue;
+    const as = atkStats(A, cpm), y = bossDps(B, bs, A, as);
+    let best = null;
+    for (const F of A._f) for (const C of A._c) {
+      const r = cycle(F, C, A, as, bs.d, B.t, y);
+      if (!best || r.score > best.score) best = r;
+    }
+    if (best) out.push({ A, ...best });
+  }
+  out.sort((a, b) => b.score - a.score);
+  ctrCache.set(k, out);
+  return out;
+}
+
+function pvpChips(A) {
+  const html = LG.map(([k, , s]) => A.r?.[k] ? `<span class="rkc">${s} #${A.r[k][0]}</span>` : '').join('');
+  return html || '<span class="rkc">No PvP rank</span>';
+}
+function raidCard(r) {
+  const A = r.id && DEX.byId.get(r.id);
+  const pic = { name: r.name, image: r.image || (A ? monPic(A).image : '') };
+  const bt = A && bestType(A);
+  return `<div class="pk" ${A ? `role="button" tabindex="0" data-act="pkopen" data-v="${esc(A.id)}"` : ''}>
+    <div class="top">${av(pic, A ? monTh(A) : { bg: '#EEE', fg: '#1E1E1E' }, 46)}
+      <div style="min-width:0"><div class="nm">${esc(r.name)}${r.shiny ? ' <i class="ti ti-sparkles" style="color:var(--gold)"></i>' : ''}</div>${A ? typeChips(A.t) : ''}</div></div>
+    ${A ? `<div class="sm">⚔️ ${bt ? `#${bt.r} ${cap(bt.t)} attacker` : 'Not a ranked attacker'}</div><div class="rk3">${pvpChips(A)}</div>
+      <div class="sm" style="color:var(--orange);font-weight:500">Counters <i class="ti ti-arrow-right"></i></div>`
+      : '<div class="sm">No ranking data yet</div>'}</div>`;
+}
+function pkResults() {
+  const q = normQ(pq);
+  if (!q) return '';
+  if (dexState !== 'ready') return '<p class="note">Loading Pokémon data…</p>';
+  const words = q.split(' ');
+  const hits = DEX.mons.filter(m => words.every(w => m._q.includes(w)) || String(m.dex) === q)
+    .sort((a, b) => (b._q.startsWith(q) - a._q.startsWith(q)) || ((!!a.sh + !!a.mg) - (!!b.sh + !!b.mg)) || a.dex - b.dex)
+    .slice(0, 25);
+  if (!hits.length) return '<p class="note">No Pokémon found.</p>';
+  return `<div style="margin-top:6px">${hits.map(m => `<div class="trow" data-act="pkopen" data-v="${esc(m.id)}">${av(monPic(m), monTh(m), 40)}<div class="tmain"><div class="tname">${esc(m.n)}</div><div style="margin-top:3px">${typeChips(m.t)}</div></div><i class="ti ti-chevron-right muted"></i></div>`).join('')}</div>`;
+}
+function pkBody() {
+  if (dexState !== 'ready') return dexStatus();
+  const R = DEX.raids || [];
+  const ORDER = [/5-star|legendary/i, /mega/i, /3-star/i, /1-star/i];
+  const ord = t => { const i = ORDER.findIndex(re => re.test(t)); return i < 0 ? 9 : i; };
+  const tiers = [...new Set(R.map(r => r.tier))].sort((a, b) => ord(a) - ord(b));
+  const raidsHtml = R.length
+    ? tiers.map(t => `<div class="stitle">${esc(t || 'Raids')}</div><div class="pkgrid">${R.filter(r => r.tier === t).map(raidCard).join('')}</div>`).join('')
+    : '<div class="empty" style="margin-top:12px">No raid bosses listed right now.</div>';
+  const up = DEX.updatedAt ? `${left(Date.now() - Date.parse(DEX.updatedAt))} ago` : 'unknown';
+  return `<div class="between" style="margin:22px 0 0"><div class="h2">Raids right now</div><span class="muted" style="font-size:12px">Tap for counters</span></div>
+    ${raidsHtml}
+    <p class="muted" style="font-size:11.5px;text-align:center;margin-top:18px">Updated ${up} · Stats &amp; PvP ranks: PvPoke · Raid move numbers: ${esc(DEX.sources?.pve === 'estimated' ? 'estimated' : 'game master')}</p>`;
+}
+function renderPokemon() {
+  return `<div class="between"><button class="circle" data-act="home" aria-label="Back"><i class="ti ti-arrow-left"></i></button><span></span></div>
+  <div class="h1" style="margin-top:14px">Pokémon</div>
+  <p class="muted" style="font-size:13.5px;margin:6px 0 0">Current raid bosses, rankings, best moves and best counters.</p>
+  <div class="sec pform" style="margin-top:14px">
+    <div class="row" style="margin:0"><i class="ti ti-search" style="font-size:18px;color:var(--mut)"></i>
+      <input class="inp" id="pksearch" value="${esc(pq)}" placeholder="Search: Rayquaza, Shadow Mewtwo, 445…" autocomplete="off" enterkeyhint="search" aria-label="Search a Pokémon"></div>
+    <div id="pkres">${pkResults()}</div></div>
+  <div id="pkbody">${pkBody()}</div>`;
+}
+function counterRow(c, i, top) {
+  const pct = Math.max(4, Math.round(Math.pow(c.score / top, 0.25) * 100));
+  return `<div class="trow" data-act="pkopen" data-v="${esc(c.A.id)}" style="gap:10px"><span class="rkn">${i + 1}</span>${av(monPic(c.A), monTh(c.A), 40)}
+    <div class="tmain"><div class="tname">${esc(c.A.n)}</div><div class="tsub">${mvName(c.F, c.A)} · ${mvName(c.C, c.A)}</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="cnum"><b>${c.dps.toFixed(1)}</b>DPS</div><div class="cnum"><b>${Math.round(c.tdo)}</b>TDO</div></div>`;
+}
+function renderMon(id) {
+  const back = `<div class="between"><button class="circle" data-act="pkback" aria-label="Back"><i class="ti ti-arrow-left"></i></button><span></span></div>`;
+  if (dexState !== 'ready') return back + dexStatus();
+  const A = DEX.byId.get(id);
+  if (!A) return back + '<div class="empty" style="margin-top:14px">No data for this Pokémon yet.</div>';
+  const raid = (DEX.raids || []).find(r => r.id === id), tier = raid?.tier || '5-Star Raids';
+  const cpm = CPM[pkOpts.lvl], as = atkStats(A, cpm), c0 = TC[A.t[0]] || '#CCCCCC';
+  const row = (a, b) => `<div class="srow"><span>${a}</span><b>${b}</b></div>`;
+  const tags = [A.sh && 'Shadow', A.mg && 'Mega', A.lg && 'Legendary / Mythical'].filter(Boolean).join(' · ');
+  const w = TYPES.map(t => [t, eff(t, A.t)]);
+  const weak = w.filter(x => x[1] > 1.001).sort((a, b) => b[1] - a[1]), res = w.filter(x => x[1] < 0.999).sort((a, b) => a[1] - b[1]);
+  const effChip = ([t, e]) => `<span class="ty" style="background:${TC[t]}2E"><i style="background:${TC[t]}"></i>${t} <b style="font-weight:600">×${fmtE(e)}</b></span>`;
+  const list = counters(A, tier), topS = list[0]?.score || 1;
+  const R = pveRanks(), ov = R.all.get(A.id);
+  const typeRanks = Object.keys(R.type).map(t => [t, R.type[t].get(A.id)]).filter(x => x[1]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  const sets = movesets(A, as, N_DEF, [], 900 / as.d).slice(0, 3);
+  const est = [...A._f, ...A._c].some(m => m.est);
+  const chip = (on, act, v, label) => `<button class="chip ${on ? 'on' : ''}" data-act="${act}"${v ? ` data-v="${v}"` : ''}>${label}</button>`;
+
+  return `${back}
+  <div class="hero" style="background:${c0}26">
+    <div class="row" style="gap:14px;align-items:center">${av(monPic(A), { bg: 'rgba(255,255,255,.75)', fg: '#1E1E1E' }, 84)}
+      <div style="min-width:0"><div class="muted" style="font-size:12px">#${A.dex}${tags ? ' · ' + tags : ''}</div>
+        <div style="font-size:24px;font-weight:600;letter-spacing:-.4px;line-height:1.15;margin:2px 0 6px">${esc(A.n)}</div>${typeChips(A.t)}</div></div>
+    ${raid ? `<span class="st live" style="margin-top:12px"><span class="live-dot"></span>In ${esc(raid.tier)} right now</span>` : ''}
+    <div class="stat3">
+      <div class="mini"><div style="font-size:11.5px">Attack</div><b>${A.s[0]}</b></div>
+      <div class="mini"><div style="font-size:11.5px">Defense</div><b>${A.s[1]}</b></div>
+      <div class="mini"><div style="font-size:11.5px">Stamina</div><b>${A.s[2]}</b></div></div>
+    <div class="tiles2" style="margin-top:8px">
+      <div class="mini"><div style="font-size:11.5px">Max CP · level 40</div><b>${cpOf(A, CPM[40])}</b></div>
+      <div class="mini"><div style="font-size:11.5px">Max CP · level 50</div><b>${cpOf(A, CPM[50])}</b></div></div>
+  </div>
+
+  <div class="sec"><div class="h3">Weak to</div>${weak.map(effChip).join('') || '<span class="muted" style="font-size:13px">Nothing</span>'}
+    <div class="h3" style="margin-top:12px">Resists</div>${res.map(effChip).join('') || '<span class="muted" style="font-size:13px">Nothing</span>'}</div>
+
+  <div class="sec"><div class="between"><div class="h3" style="margin:0">Best counters</div><span class="muted" style="font-size:12px">${raid ? esc(raid.tier) : 'as a 5-star boss'}</span></div>
+    <div class="chips" style="margin-top:10px">
+      ${chip(pkOpts.lvl === 40, 'pklvl', '40', 'Level 40')}${chip(pkOpts.lvl === 50, 'pklvl', '50', 'Level 50')}
+      ${chip(pkOpts.shadow, 'pksh', '', '<i class="ti ti-flame"></i> Shadows')}${chip(pkOpts.mega, 'pkmg', '', '<i class="ti ti-bolt"></i> Megas')}</div>
+    <div style="margin-top:6px">${list.slice(0, pkShow).map((c, i) => counterRow(c, i, topS)).join('') || '<p class="note">No counters found.</p>'}</div>
+    ${list.length > pkShow ? `<button class="btn soft" data-act="pkmore" style="width:100%;margin-top:10px">Show more counters</button>` : ''}
+    <p class="note">Ranked by estimated damage (DPS³ × TDO) at level ${pkOpts.lvl} with perfect IVs, against this boss's possible moves. No weather or friendship bonus. ★ = elite or legacy move.</p></div>
+
+  <div class="sec"><div class="h3">Rankings</div>
+    <div class="tl" style="margin-top:0">Raids &amp; gyms (PvE)</div>
+    ${row('Overall attacker', ov ? `#${ov} of ${R.allN}` : 'Not ranked')}
+    ${typeRanks.map(([t, r]) => row(`${cap(t)} attacker`, `#${r} of ${R.typeN[t]}`)).join('')}
+    <div class="tl">Trainer battles (PvP)</div>
+    ${LG.map(([k, label]) => { const r = A.r?.[k]; return row(label, r ? `#${r[0]} of ${DEX.total?.[k] || '?'} · score ${r[1]}` : 'Not ranked'); }).join('')}</div>
+
+  <div class="sec"><div class="h3">Best moves</div>
+    <div class="tl" style="margin-top:0">For raids &amp; gyms</div>
+    ${sets.map((s, i) => `<div class="mv"><span class="rkn">${i + 1}</span><div>${mvChip(s.F, A)}${mvChip(s.C, A)}</div><span class="sm">${s.dps.toFixed(1)} DPS<br>${Math.round(s.tdo)} TDO</span></div>`).join('') || '<p class="note">No moves listed.</p>'}
+    <div class="tl">For trainer battles</div>
+    ${LG.map(([k, label]) => { const r = A.r?.[k]; return r?.[2]?.length ? `<div class="mv"><span style="width:92px;flex-shrink:0;font-size:12.5px">${label}</span><div>${r[2].map(mid => DEX.mv[mid] ? mvChip(DEX.mv[mid], A) : esc(mid)).join('')}</div></div>` : ''; }).join('') || '<p class="note">No PvP ranking for this Pokémon.</p>'}
+    <p class="note">★ = elite or legacy move (needs an Elite TM or a special event).</p></div>
+
+  <div class="sec"><div class="h3">All moves</div>
+    <div class="tl" style="margin-top:0">Fast moves</div>
+    ${A._f.map(F => `<div class="mv">${mvChip(F, A)}<span class="sm">Raids: ${F.p} power · ${(F.d / 1000).toFixed(1)}s · +${F.e}<br>PvP: ${F.pp} power · +${F.pe} · ${F.pt || 1} turn${(F.pt || 1) > 1 ? 's' : ''}</span></div>`).join('')}
+    <div class="tl">Charged moves</div>
+    ${A._c.map(C => `<div class="mv">${mvChip(C, A)}<span class="sm">Raids: ${C.p} power · ${C.e} energy<br>PvP: ${C.pp} power · ${C.pe} energy</span></div>`).join('')}
+    ${est ? '<p class="note">Some raid move numbers are estimates because the official game master could not be read on the last update.</p>' : ''}</div>`;
+}
+
 /* ---------- Google Sheets sync ---------- */
 const byNewest = l => l.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
 function applyOps(list, ops) {
@@ -858,8 +1153,10 @@ function renderSettings() {
     <div class="brow"><span class="bic"><i class="ti ti-database"></i></span><span><b>LeekDuck</b> event list, raids, eggs and research, via the open ScrapedDuck feed.</span></div>
     <div class="brow"><span class="bic"><i class="ti ti-file-text"></i></span><span><b>LeekDuck event pages</b> Pokémon, Max Battles, bonuses and sub-event times for each event.</span></div>
     <div class="brow"><span class="bic"><i class="ti ti-circle-check"></i></span><span><b>Official Pokémon GO news</b> used to confirm events.</span></div>
+    <div class="brow"><span class="bic"><i class="ti ti-pokeball"></i></span><span><b>PvPoke</b> Pokémon stats, moves and PvP rankings (open source).</span></div>
+    <div class="brow"><span class="bic"><i class="ti ti-swords"></i></span><span><b>Game master (PokeMiners)</b> raid move numbers used for counters.</span></div>
     <div class="brow"><span class="bic"><i class="ti ti-map-pin"></i></span><span><b>OpenStreetMap</b> place search for My locations. © OpenStreetMap contributors.</span></div>
-    <p class="note">Not affiliated with Niantic, The Pokémon Company or LeekDuck.</p></div>
+    <p class="note">Not affiliated with Niantic, The Pokémon Company, LeekDuck or PvPoke.</p></div>
   <div class="sec"><div class="h3">Troubleshooting</div>
     <p class="note" style="margin:0 0 10px">Something looks old or broken? This clears saved copies and reloads the latest version. Your saved locations and sheet connection are kept.</p>
     <button class="btn soft" data-act="reset"><i class="ti ti-trash"></i>Clear saved data and reload</button></div>`;
@@ -935,6 +1232,7 @@ async function share(e) {
 }
 function setTz(z) { tz = z; LS.set('tz', z); sel = null; tzOpen = false; bgOpen = false; render(); }
 function goList() { if (location.hash) location.hash = ''; else render(); scrollTo(0, 0); }
+function savePk() { LS.set('pkOpts', pkOpts); render(); }
 
 document.addEventListener('click', ev => {
   const a = ev.target.closest('[data-act]');
@@ -950,6 +1248,7 @@ document.addEventListener('click', ev => {
     case 'tzset': tzOpen = true; goList(); break;
     case 'settings': location.hash = 'settings'; break;
     case 'places': tzOpen = false; location.hash = 'places'; break;
+    case 'poke': tzOpen = false; location.hash = 'pokemon'; break;
     case 'home': sel = null; tzOpen = false; goList(); break;
     case 'zone': setTz(v); break;
     case 'day': { const k = +v; sel = (sel === k || k === dk(Date.now(), tz)) ? null : k; bgOpen = false; render(); break; }
@@ -965,6 +1264,13 @@ document.addEventListener('click', ev => {
     case 'shonly': det.shinyOnly = !det.shinyOnly; render(); break;
     case 'more': det.expanded.add(v); render(); break;
     case 'tile': if (a.hasAttribute('data-noshiny')) return; det.shiny.has(v) ? det.shiny.delete(v) : det.shiny.add(v); render(); break;
+    case 'pkopen': cameFromPk = true; location.hash = 'p=' + encodeURIComponent(v); break;
+    case 'pkback': if (cameFromPk) history.back(); else location.hash = 'pokemon'; break;
+    case 'pklvl': pkOpts.lvl = +v; savePk(); break;
+    case 'pksh': pkOpts.shadow = !pkOpts.shadow; savePk(); break;
+    case 'pkmg': pkOpts.mega = !pkOpts.mega; savePk(); break;
+    case 'pkmore': pkShow += 25; render(); break;
+    case 'pkretry': dexState = 'idle'; render(); break;
     case 'psearch': searchPlace(); break;
     case 'ppick': pickResult(+v); break;
     case 'psave': savePlace(); break;
@@ -988,6 +1294,11 @@ document.addEventListener('click', ev => {
 });
 // Typing in forms: remember values without redrawing (keeps the keyboard open)
 document.addEventListener('input', ev => {
+  if (ev.target.id === 'pksearch') {
+    pq = ev.target.value;
+    const el = $('#pkres'); if (el) el.innerHTML = pkResults();
+    return;
+  }
   const d = ev.target.dataset || {};
   if (d.sc) { sc[d.sc] = ev.target.value; return; }
   if (!d.pf) return;
@@ -996,6 +1307,8 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Enter' && ev.target.dataset?.pf === 'q') { ev.preventDefault(); ev.target.blur(); searchPlace(); }
+  if (ev.key === 'Enter' && ev.target.id === 'pksearch') { ev.preventDefault(); ev.target.blur(); }
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches?.('.pk[data-act]')) { ev.preventDefault(); ev.target.click(); }
 });
 document.addEventListener('change', ev => {
   if (ev.target.id === 'zsel' && ev.target.value) setTz(ev.target.value);
@@ -1003,7 +1316,7 @@ document.addEventListener('change', ev => {
   if (ev.target.id === 'ptype') { pf.type = ev.target.value; render(); }
 });
 window.addEventListener('hashchange', () => {
-  det = freshDetail(); render();
+  det = freshDetail(); pkShow = 15; render();
   const app = $('#app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   if (goSheet && location.hash === '#settings') {
     goSheet = false;
@@ -1024,10 +1337,13 @@ document.addEventListener('visibilitychange', () => {
 function render() {
   const wl = document.querySelector('.week')?.scrollLeft || 0;
   const h = location.hash, m = h.match(/^#e=(.+)$/), e = m && find(decodeURIComponent(m[1]));
+  const pm = h.match(/^#p=(.+)$/), pokePage = h === '#pokemon';
   const settings = h === '#settings', placesPage = h === '#places';
-  $('#app').innerHTML = settings ? renderSettings() : placesPage ? renderPlaces() : e ? renderDetail(e) : renderList();
+  if ((pokePage || pm) && dexState === 'idle') loadDex();
+  $('#app').innerHTML = settings ? renderSettings() : placesPage ? renderPlaces() : pokePage ? renderPokemon()
+    : pm ? renderMon(decodeURIComponent(pm[1])) : e ? renderDetail(e) : renderList();
   const w = document.querySelector('.week'); if (w) w.scrollLeft = wl;
-  const cur = settings ? 'settings' : placesPage ? 'places' : e ? '' : tzOpen ? 'tz' : 'home';
+  const cur = settings ? 'settings' : placesPage ? 'places' : (pokePage || pm) ? 'poke' : e ? '' : 'home';
   document.querySelectorAll('.nav [data-act]').forEach(b => b.classList.toggle('cur', b.dataset.act === cur));
 }
 // Background redraws wait until the app has loaded, and skip while you're typing
@@ -1049,7 +1365,8 @@ fetch('data/events.json', { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(j => { DATA = j; ready = true; render(); setInterval(tick, 15e3); setInterval(softRender, 5 * 60e3); setTimeout(() => checkUpdates(true), 3000); })
   .catch(() => {
-    if (location.hash === '#places' || location.hash === '#settings') { ready = true; render(); return; } // these pages work without event data
+    // these pages work without event data
+    if (['#places', '#settings', '#pokemon'].includes(location.hash) || /^#p=/.test(location.hash)) { ready = true; render(); return; }
     $('#app').innerHTML = `<div class="h1">Event radar</div><div class="empty" style="margin-top:16px">Couldn't load events. Check your connection, then try again.<br><br><button class="btn dark" data-act="reset">Reload app</button></div>`;
   });
 
