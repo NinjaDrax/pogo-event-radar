@@ -4,8 +4,10 @@
 // 3) Checks the official Pokémon GO news page to confirm events
 // 4) Works out WHERE each event happens: everywhere, at a city venue, or only in some countries
 // 5) Writes data/events.json + data/main.ics + data/all.ics
+// 6) Writes data/pokedex.json for the Pokémon page (stats, moves, rankings, current raid bosses)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import * as cheerio from 'cheerio';
+import { buildPokedex } from './pokedex.mjs';
 
 const FEED = 'https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/';
 const OFFICIAL_NEWS = 'https://pokemongolive.com/news';
@@ -460,3 +462,12 @@ await writeFile('data/main.ics', ics(events.filter(e => e.main), 'Pokémon GO �
 await writeFile('data/all.ics', ics(events, 'Pokémon GO – All events'));
 
 console.log(`Saved ${events.length} events (${events.filter(e => e.main).length} main, ${placed.length} special-place, ${scraped.size} pages read, ${events.filter(e => e.official).length} confirmed by official news)`);
+
+/* ---------- Pokémon page data ---------- */
+try {
+  const dex = await buildPokedex(raids);
+  await writeFile('data/pokedex.json', JSON.stringify(dex));
+  console.log(`Pokédex: ${dex.mons.length} Pokémon, ${Object.keys(dex.moves).length} moves, ${dex.raids.length} raid bosses (${dex.raids.filter(r => !r.id).length} unmatched), raid move numbers: ${dex.sources.pve}`);
+} catch (err) {
+  console.warn(`Pokédex build failed, keeping the previous file: ${err.message}`);
+}
