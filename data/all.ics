@@ -7,7 +7,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:pokemon-x-adidas-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20260925T100000
 DTEND:20270115T200000
 SUMMARY:adidas × Pokémon Timed Research
@@ -28,27 +28,8 @@ DESCRIPTION:adidas × Pokémon Timed Research tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:shadow-tornadus-incarnate-forme-in-shadow-raids-november-16-2026@pogo-e
- vent-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20261116T060000
-DTEND:20261201T220000
-SUMMARY:Shadow Tornadus (Incarnate Forme) in Shadow Raids
-DESCRIPTION:Raid Battles\nShadow Tornadus (Incarnate Forme) will appear in 
- five-star Shadow Raids every weekend from November 16\, 2026 to December 1
- \, 2026.\nRaid bosses: Tornadus (Incarnate)\nDetails: https://leekduck.com
- /events/shadow-tornadus-incarnate-forme-in-shadow-raids-november-16-2026/
-URL:https://leekduck.com/events/shadow-tornadus-incarnate-forme-in-shadow-r
- aids-november-16-2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:Shadow Tornadus (Incarnate Forme) in Shadow Raids in 1 hour
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:duolingo-timed-research-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261117T100000
 DTEND:20261231T235900
 SUMMARY:Pokémon GO and Duolingo Timed Research
@@ -69,48 +50,8 @@ DESCRIPTION:Pokémon GO and Duolingo Timed Research tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:deoxys-normal-defense-attack-speed-formes-in-5-star-raid-battles-novemb
- er-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20261125T060000
-DTEND:20261201T220000
-SUMMARY:Deoxys (Normal\, Defense\, Attack\, and Speed Formes) in 5-star Rai
- d Battles
-DESCRIPTION:Raid Battles\nDeoxys (Normal)\, Deoxys (Defense)\, Deoxys (Atta
- ck)\, and Deoxys (Speed) will be in five-star raid battles from November 2
- 5\, 2026 to December 1\, 2026. Raid bos...\nRaid bosses: Deoxys (Normal) 
- ✨\, Deoxys (Defense) ✨\, Deoxys (Attack) ✨\, Deoxys (Speed) ✨\nDet
- ails: https://leekduck.com/events/deoxys-normal-defense-attack-speed-forme
- s-in-5-star-raid-battles-november-2026/
-URL:https://leekduck.com/events/deoxys-normal-defense-attack-speed-formes-i
- n-5-star-raid-battles-november-2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:Deoxys (Normal\, Defense\, Attack\, and Speed Formes) in 5-star
-  Raid Battles in 1 hour
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:mega-metagross-in-mega-raids-november-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20261125T060000
-DTEND:20261201T220000
-SUMMARY:Mega Metagross in Mega Raids
-DESCRIPTION:Raid Battles\nMega Metagross will be in Mega Raids from Novembe
- r 25\, 2026 at 6 am to December 1\, 2026 at 10 pm local time. Raid bosses 
- change at 6:00 a.m. local time.\nRaid bosses: Mega Metagross ✨\nDetails:
-  https://leekduck.com/events/mega-metagross-in-mega-raids-november-2026/
-URL:https://leekduck.com/events/mega-metagross-in-mega-raids-november-2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:Mega Metagross in Mega Raids in 1 hour
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:tropical-paradise-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261201T100000
 DTEND:20261207T200000
 SUMMARY:Tropical Paradise
@@ -138,7 +79,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:go-pass-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261201T100000
 DTEND:20270105T100000
 SUMMARY:GO Pass: December
@@ -153,7 +94,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:season-25-daydream-destinations@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261201T100000
 DTEND:20270301T100000
 SUMMARY:Daydream Destinations
@@ -161,8 +102,7 @@ DESCRIPTION:Season\nRaids right now:\n• 1-Star Raids: Alolan Diglett ✨\
  , Frillish ✨\, Frillish (Female) ✨\, Sandygast ✨\, Shadow Dratini 
  ✨\, Shadow Cacnea ✨\, Shadow Inkay ✨\n• 3-Star Raids: Pyukumuku 
  ✨\, Shadow Onix ✨\, Shadow Lapras ✨\, Shadow Stantler ✨\n• 5-Sta
- r Raids: Deoxys (Normal) ✨\, Deoxys (Defense) ✨\, Deoxys (Attack) ✨\
- , Deoxys (Speed) ✨\, Shadow Dialga ✨\n• Mega Raids: Mega Metagross 
+ r Raids: Regidrago ✨\, Shadow Dialga ✨\n• Mega Raids: Mega Slowbro 
  ✨\nEggs right now:\n• 1 km: Bulbasaur ✨\, Charmander ✨\, Squirtle 
  ✨\, Chikorita ✨\, Cyndaquil ✨\, Totodile ✨\, Treecko ✨\, Torchic
   ✨\, Mudkip ✨\, Turtwig ✨\, Chimchar ✨\, Piplup ✨\, Snivy ✨\, 
@@ -180,50 +120,51 @@ DESCRIPTION:Season\nRaids right now:\n• 1-Star Raids: Alolan Diglett ✨\
  tini ✨\, Goomy ✨\, Larvesta ✨\n• 10 km · Adventure Sync: Gible 
  ✨\, Drampa ✨\, Frigibax ✨\n• 12 km: Sandile ✨\, Vullaby ✨\, Sh
  roodle ✨\, Pancham ✨\, Salandit ✨\, Varoom ✨\nField research right
-  now:\n• Catch 10 Water-type Pokémon: Psyduck\, Tentacool\, Shellder\n
- • Catch 20 Grass- or Water-type Pokémon: Slowbro\, Ludicolo\, Breloom\n
- • Win a raid: Shellder\, Cloyster\, Staryu\, Starmie\, Magneton\, Lapras
- \, Vaporeon\, Jolteon\, Flareon\, Snorlax\, Piloswine\, Vibrava\, Sealeo\,
-  Metang\, Gabite\, Tranquill\n• Catch 7 Pokémon: Magikarp\, Stufful\, W
- impod\n• Catch a Dragon-type Pokémon: Dratini\, Bagon\, Axew\n• Catch
-  7 different species of Pokémon: Psyduck\, Seaking\, Marill\, Teddiursa\,
-  Lombre\, Stunky\, Liepard\, Darumaka\, Clauncher\, Dedenne\, Cutiefly\, S
- moliv\n• Catch 10 Normal-type Pokémon: Meowth\, Sentret\, Teddiursa\, S
- tantler\, Lillipup\, Minccino\, Wooloo\n• Catch 5 Pokémon with Weather 
- Boost: Vulpix\, Poliwag\, Wingull\, Hippopotas\, Snover\, Roggenrola\, Van
- illite\n• Catch 10 Flying-type Pokémon: Pidgey\, Doduo\, Yanma\, Wingul
- l\, Pidove\, Woobat\, Pikipek\n• Catch 10 Ice-type Pokémon: Swinub\, Sn
- orunt\, Spheal\, Snover\, Vanillite\n• Make 10 Curveball Throws: Electab
- uzz\, Magmar\, Makuhita\, Swablu\, Baltoy\, Shuppet\, Staravia\, Emolga\, 
- Ferroseed\, Lechonk\n• Make 10 Nice Throws: Spearow\, Magikarp\, Taillow
- \, Wailmer\, Swablu\, Bidoof\, Fletchling\, Yungoos\, Stufful\, Wimpod\n
- • Make 2 Excellent Throws: Beldum\n• Make 3 Excellent Throws in a row:
-  Larvitar\, Beldum\, Gible\n• Make 3 Great Throws: Omanyte\, Kabuto\, Cl
- amperl\, Elgyem\, Binacle\n• Make 3 Great Throws in a row: Lileep\, Anor
- ith\n• Make 5 Great Curveball Throws in a row: Spinda 6\, Spinda 7\n• 
- Make 5 Nice Throws: Alolan Diglett\, Diglett\, Sudowoodo\n• Win a three-
- star raid or higher: Tirtouga\, Archen\n• Win 5 raids: Alolan Exeggutor\
- , Alolan Marowak\, Aerodactyl\n• Explore 2 km: Growlithe\, Poliwag\, Dro
- wzee\, Hisuian Voltorb\, Voltorb\, Lickitung\, Natu\, Houndour\, Barboach\
- , Herdier\n• Hatch an Egg: Alolan Exeggutor\, Scyther\, Ledian\, Ariados
- \, Sudowoodo\, Nincada\, Cranidos\, Shieldon\, Combee\, Audino\, Trubbish\
- , Espurr\, Fidough\n• Hatch 2 Eggs: Sneasel\, Mawile\, Feebas\n• Spin 
- 3 PokéStops or Gyms: Doduo\, Remoraid\, Ralts\, Aron\n• Spin 5 PokéSto
- ps or Gyms: Sandshrew\, Growlithe\, Hisuian Growlithe\, Galarian Slowpoke\
- , Slowpoke\, Dunsparce\, Sneasel\, Galarian Zigzagoon\, Snorunt\, Bidoof\,
-  Hippopotas\, Trubbish\, Ducklett\, Dewpider\, Skwovet\, Blipbug\, Yamper\
- , Tarountula\, Nacli\n• Take a snapshot of a wild Pokémon: Trapinch\, C
- roagunk\, Cottonee\n• Evolve a Pokémon: Rapidash\, Eevee\, Octillery\, 
- Grumpig\, Cacturne\, Zebstrika\, Diggersby\n• Power up Pokémon 3 times:
-  Bulbasaur\, Charmander\, Squirtle\n• Power up Pokémon 5 times: Snivy\,
-  Tepig\, Oshawott\n• Power up Pokémon 7 times: Rowlet\, Litten\, Poppli
- o\n• Earn 2 Candies walking with your buddy: Jigglypuff\, Buneary\, Glam
- eow\, Bunnelby\, Litleo\, Dedenne\n• Earn 3 Candies walking with your bu
- ddy: Galarian Stunfisk\, Stunfisk\n• Send 3 Gifts and add a sticker to e
- ach: Clefairy\, Jigglypuff\, Eevee\, Togetic\n• Trade a Pokémon: Lombre
- \, Nuzleaf\, Luxio\, Eelektrik\n• Defeat a Team GO Rocket Grunt: Meowth\
- , Frillish\, Inkay\nDetails: https://leekduck.com/events/season-25-daydrea
- m-destinations/
+  now:\n• Catch 10 Grass-type Pokémon: Tangela\, Shroomish\, Bounsweet\n
+ • Catch 10 Water-type Pokémon: Psyduck\, Tentacool\, Shellder\n• Catc
+ h 20 Grass- or Water-type Pokémon: Slowbro\, Ludicolo\, Breloom\n• Win 
+ a raid: Shellder\, Cloyster\, Staryu\, Starmie\, Magneton\, Lapras\, Vapor
+ eon\, Jolteon\, Flareon\, Snorlax\, Piloswine\, Vibrava\, Sealeo\, Metang\
+ , Gabite\, Tranquill\n• Catch 7 Pokémon: Magikarp\, Stufful\, Wimpod\n
+ • Catch a Dragon-type Pokémon: Dratini\, Bagon\, Axew\n• Catch 7 diff
+ erent species of Pokémon: Psyduck\, Seaking\, Marill\, Teddiursa\, Lombre
+ \, Stunky\, Liepard\, Darumaka\, Clauncher\, Dedenne\, Cutiefly\, Smoliv\n
+ • Catch 10 Normal-type Pokémon: Meowth\, Sentret\, Teddiursa\, Stantler
+ \, Lillipup\, Minccino\, Wooloo\n• Catch 5 Pokémon with Weather Boost: 
+ Vulpix\, Poliwag\, Wingull\, Hippopotas\, Snover\, Roggenrola\, Vanillite\
+ n• Catch 10 Flying-type Pokémon: Pidgey\, Doduo\, Yanma\, Wingull\, Pid
+ ove\, Woobat\, Pikipek\n• Catch 10 Ice-type Pokémon: Swinub\, Snorunt\,
+  Spheal\, Snover\, Vanillite\n• Make 10 Curveball Throws: Electabuzz\, M
+ agmar\, Makuhita\, Swablu\, Baltoy\, Shuppet\, Staravia\, Emolga\, Ferrose
+ ed\, Lechonk\n• Make 10 Nice Throws: Spearow\, Magikarp\, Taillow\, Wail
+ mer\, Swablu\, Bidoof\, Fletchling\, Yungoos\, Stufful\, Wimpod\n• Make 
+ 2 Excellent Throws: Beldum\n• Make 3 Excellent Throws in a row: Larvitar
+ \, Beldum\, Gible\n• Make 3 Great Throws: Omanyte\, Kabuto\, Clamperl\, 
+ Elgyem\, Binacle\n• Make 3 Great Throws in a row: Lileep\, Anorith\n• 
+ Make 5 Great Curveball Throws in a row: Spinda 6\, Spinda 7\n• Make 5 Ni
+ ce Throws: Alolan Diglett\, Diglett\, Sudowoodo\n• Win a three-star raid
+  or higher: Tirtouga\, Archen\n• Win 5 raids: Alolan Exeggutor\, Alolan 
+ Marowak\, Aerodactyl\n• Explore 2 km: Growlithe\, Poliwag\, Drowzee\, Hi
+ suian Voltorb\, Voltorb\, Lickitung\, Natu\, Houndour\, Barboach\, Herdier
+ \n• Hatch an Egg: Alolan Exeggutor\, Scyther\, Ledian\, Ariados\, Sudowo
+ odo\, Nincada\, Cranidos\, Shieldon\, Combee\, Audino\, Trubbish\, Espurr\
+ , Fidough\n• Hatch 2 Eggs: Sneasel\, Mawile\, Feebas\n• Spin 3 PokéSt
+ ops or Gyms: Doduo\, Remoraid\, Ralts\, Aron\n• Spin 5 PokéStops or Gym
+ s: Sandshrew\, Growlithe\, Hisuian Growlithe\, Galarian Slowpoke\, Slowpok
+ e\, Dunsparce\, Sneasel\, Galarian Zigzagoon\, Snorunt\, Bidoof\, Hippopot
+ as\, Trubbish\, Ducklett\, Dewpider\, Skwovet\, Blipbug\, Yamper\, Tarount
+ ula\, Nacli\n• Take a snapshot of a wild Pokémon: Trapinch\, Croagunk\,
+  Cottonee\n• Evolve a Pokémon: Rapidash\, Eevee\, Octillery\, Grumpig\,
+  Cacturne\, Zebstrika\, Diggersby\n• Power up Pokémon 3 times: Bulbasau
+ r\, Charmander\, Squirtle\n• Power up Pokémon 5 times: Snivy\, Tepig\, 
+ Oshawott\n• Power up Pokémon 7 times: Rowlet\, Litten\, Popplio\n• Ea
+ rn 2 Candies walking with your buddy: Jigglypuff\, Buneary\, Glameow\, Bun
+ nelby\, Litleo\, Dedenne\n• Earn 3 Candies walking with your buddy: Gala
+ rian Stunfisk\, Stunfisk\n• Send 3 Gifts and add a sticker to each: Clef
+ airy\, Jigglypuff\, Eevee\, Togetic\n• Trade a Pokémon: Lombre\, Nuzlea
+ f\, Luxio\, Eelektrik\n• Defeat a Team GO Rocket Grunt: Meowth\, Frillis
+ h\, Inkay\nDetails: https://leekduck.com/events/season-25-daydream-destina
+ tions/
 URL:https://leekduck.com/events/season-25-daydream-destinations/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -234,7 +175,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-e
  dition_master-league-mega-edition-split-1@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261201T210000Z
 DTEND:20261208T210000Z
 SUMMARY:Great League: Mega Edition\, Ultra League: Mega Edition\, and Maste
@@ -253,7 +194,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mega-slowbro-in-mega-raids-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261202T060000
 DTEND:20261208T220000
 SUMMARY:Mega Slowbro in Mega Raids
@@ -270,7 +211,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:regidrago-in-5-star-raid-battles-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261202T060000
 DTEND:20261208T220000
 SUMMARY:Regidrago in 5-star Raid Battles
@@ -288,7 +229,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:shadow-dialga-in-shadow-raids-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261202T060000
 DTEND:20270105T220000
 SUMMARY:Shadow Dialga in Shadow Raids
@@ -305,23 +246,8 @@ DESCRIPTION:Shadow Dialga in Shadow Raids in 1 hour
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:raidhour20261202@pogo-event-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20261202T180000
-DTEND:20261202T190000
-SUMMARY:Regidrago Raid Hour
-DESCRIPTION:Raid Hour\nDetails: https://leekduck.com/events/raidhour2026120
- 2/
-URL:https://leekduck.com/events/raidhour20261202/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:Regidrago Raid Hour in 1 hour
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:pokemonspotlighthour2026-12-03@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261203T180000
 DTEND:20261203T190000
 SUMMARY:Wimpod Spotlight Hour
@@ -338,7 +264,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gigantamax-inteleon-max-battle-day-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261205T140000
 DTEND:20261205T170000
 SUMMARY:Gigantamax Inteleon Max Battle Day
@@ -367,7 +293,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:max-mondays-2026-12-07@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261207T060000
 DTEND:20261213T210000
 SUMMARY:Dynamax Deino during Max Monday
@@ -384,7 +310,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-champions-celebration-event-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261208T100000
 DTEND:20261214T200000
 SUMMARY:Pokémon Champions Celebration Event 2026
@@ -416,7 +342,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-
  league-edition@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261208T210000Z
 DTEND:20261215T210000Z
 SUMMARY:Great League: Mega Edition and Mountain Cup: Great League Edition |
@@ -435,7 +361,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mega-gengar-in-mega-raids-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261209T060000
 DTEND:20261215T220000
 SUMMARY:Mega Gengar in Mega Raids
@@ -453,7 +379,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-champions-celebration-5-star-raid-battles-december-2026@pogo-ev
  ent-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261209T060000
 DTEND:20261215T220000
 SUMMARY:Pokémon Champions Celebration 5-star Raid Battles
@@ -473,7 +399,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raidhour20261209@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261209T180000
 DTEND:20261209T190000
 SUMMARY:Unannounced Raid Hour
@@ -488,7 +414,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemonspotlighthour2026-12-10@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261210T180000
 DTEND:20261210T190000
 SUMMARY:Starly Spotlight Hour
@@ -505,7 +431,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-geminids-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261211T170000
 DTEND:20261216T235900
 SUMMARY:Minior Showers: Geminids 2026
@@ -531,7 +457,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:december-communityday2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261212T140000
 DTEND:20261213T170000
 SUMMARY:December Community Day 2026
@@ -559,7 +485,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:max-mondays-2026-12-14@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261214T060000
 DTEND:20261220T210000
 SUMMARY:Dynamax Eevee during Max Monday
@@ -576,7 +502,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2026-12-15@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261215T100000
 DTEND:20261221T200000
 SUMMARY:Choose Your Path: Daydream Destinations (December 15\, 2026)
@@ -602,7 +528,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-l
  eague-edition@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261215T210000Z
 DTEND:20261222T210000Z
 SUMMARY:Ultra League: Mega Edition and Holiday Cup: Great League Edition | 
@@ -621,7 +547,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ho-oh-in-5-star-raid-battles-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261216T060000
 DTEND:20261222T220000
 SUMMARY:Ho-Oh in 5-star Raid Battles
@@ -638,7 +564,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mega-skarmory-in-mega-raids-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261216T060000
 DTEND:20261222T220000
 SUMMARY:Mega Skarmory in Mega Raids
@@ -655,7 +581,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raidhour20261216@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261216T180000
 DTEND:20261216T190000
 SUMMARY:Ho-Oh Raid Hour
@@ -670,13 +596,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemonspotlighthour2026-12-17@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261217T180000
 DTEND:20261217T190000
 SUMMARY:Bergmite Spotlight Hour
-DESCRIPTION:Pokémon Spotlight Hour\nFeatured: Bergmite ✨\nBonuses: 2× E
- volution XP\nDetails: https://leekduck.com/events/pokemonspotlighthour2026
- -12-17/
+DESCRIPTION:Pokémon Spotlight Hour\nPokémon Spotlight Hour will feature B
+ ergmite appearing in the wild from 6:00 p.m. to 7:00 p.m. local time.\nFea
+ tured: Bergmite ✨\nBonuses: 2× Evolution XP\nDetails: https://leekduck.
+ com/events/pokemonspotlighthour2026-12-17/
 URL:https://leekduck.com/events/pokemonspotlighthour2026-12-17/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -686,7 +613,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clone-special-raid-day-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261219T000000
 DTEND:20261219T235900
 SUMMARY:Clone Special Raid Day
@@ -706,7 +633,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:max-mondays-2026-12-21@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261221T060000
 DTEND:20261221T210000
 SUMMARY:Dynamax Alolan Sandshrew during Max Monday
@@ -721,7 +648,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:winter-holiday-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261222T100000
 DTEND:20261228T200000
 SUMMARY:Winter Holiday 2026
@@ -742,7 +669,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-
  league-edition@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261222T210000Z
 DTEND:20261229T210000Z
 SUMMARY:Master League: Mega Edition and Holiday Cup: Great League Edition |
@@ -761,7 +688,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lugia-in-5-star-raid-battles-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261223T060000
 DTEND:20261229T220000
 SUMMARY:Lugia in 5-star Raid Battles
@@ -776,7 +703,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mega-glalie-in-mega-raids-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261223T060000
 DTEND:20261229T220000
 SUMMARY:Mega Glalie in Mega Raids
@@ -791,7 +718,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raidhour20261223@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261223T180000
 DTEND:20261223T190000
 SUMMARY:Lugia Raid Hour
@@ -806,7 +733,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemonspotlighthour2026-12-24@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261224T180000
 DTEND:20261224T190000
 SUMMARY:Delibird Spotlight Hour
@@ -821,28 +748,28 @@ DESCRIPTION:Delibird Spotlight Hour in 1 hour
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:hatch-day-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+UID:chingling-hatch-day-2026@pogo-event-radar
+DTSTAMP:20261204T075356Z
 DTSTART:20261226T110000
 DTEND:20261226T170000
-SUMMARY:Hatch Day
-DESCRIPTION:Event\nDetails: https://leekduck.com/events/hatch-day-december-
- 2026/
-URL:https://leekduck.com/events/hatch-day-december-2026/
+SUMMARY:Chingling Hatch Day
+DESCRIPTION:Event\nDetails: https://leekduck.com/events/chingling-hatch-day
+ -2026/
+URL:https://leekduck.com/events/chingling-hatch-day-2026/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
-DESCRIPTION:Hatch Day in 1 hour
+DESCRIPTION:Chingling Hatch Day in 1 hour
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:Hatch Day tomorrow
+DESCRIPTION:Chingling Hatch Day tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:max-mondays-2026-12-28@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261228T060000
 DTEND:20261228T210000
 SUMMARY:Dynamax Magikarp during Max Monday
@@ -857,7 +784,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:new-years-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261229T100000
 DTEND:20270104T200000
 SUMMARY:New Year's 2027
@@ -877,7 +804,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-e
  dition_master-league-mega-edition-split-2@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261229T210000Z
 DTEND:20270105T210000Z
 SUMMARY:Great League: Mega Edition\, Ultra League: Mega Edition\, and Maste
@@ -896,7 +823,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mega-falinks-in-mega-raids-december-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261230T060000
 DTEND:20270105T220000
 SUMMARY:Mega Falinks in Mega Raids
@@ -912,7 +839,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-decem
  ber-2026@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261230T060000
 DTEND:20270105T220000
 SUMMARY:Tornadus\, Thundurus\, and Landorus (Therian Formes) in 5-star Raid
@@ -932,7 +859,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raidhour20261230@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261230T180000
 DTEND:20261230T190000
 SUMMARY:Tornadus (Therian Forme)\, Thundurus (Therian Forme)\, and Landorus
@@ -949,7 +876,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemonspotlighthour2026-12-31@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20261231T180000
 DTEND:20261231T190000
 SUMMARY:Plusle and Minun Spotlight Hour
@@ -965,7 +892,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:january-communitydayclassic2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270102T140000
 DTEND:20270102T170000
 SUMMARY:January Community Day Classic
@@ -986,7 +913,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-
  league-edition@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270105T210000Z
 DTEND:20270112T210000Z
 SUMMARY:Great League: Mega Edition and Fighting Cup: Great League Edition |
@@ -1005,7 +932,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:super-mega-raid-day-january-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270109T140000
 DTEND:20270109T170000
 SUMMARY:Super Mega Raid Day
@@ -1025,7 +952,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2027-01-12@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270112T100000
 DTEND:20270118T200000
 SUMMARY:Choose Your Path: Daydream Destinations (January 12\, 2027)
@@ -1049,7 +976,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-le
  ague-edition@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270112T210000Z
 DTEND:20270119T210000Z
 SUMMARY:Ultra League: Mega Edition and Jungle Cup: Great League Edition | D
@@ -1068,7 +995,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:january-communityday2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270116T140000
 DTEND:20270116T170000
 SUMMARY:January Community Day
@@ -1089,7 +1016,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_master-league-mega-edition_master-league@pogo
  -event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270119T210000Z
 DTEND:20270126T210000Z
 SUMMARY:Master League: Mega Edition and Master League | Daydream Destinatio
@@ -1107,7 +1034,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:max-battle-day-january-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270123T140000
 DTEND:20270123T170000
 SUMMARY:Max Battle Day
@@ -1127,7 +1054,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2027-01-26@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270126T100000
 DTEND:20270201T200000
 SUMMARY:Choose Your Path: Daydream Destinations (January 26\, 2027)
@@ -1151,7 +1078,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-e
  dition_master-league-mega-edition-split-3@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270126T210000Z
 DTEND:20270202T210000Z
 SUMMARY:Great League: Mega Edition\, Ultra League: Mega Edition\, and Maste
@@ -1170,7 +1097,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:super-mega-raid-day-january-30-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270130T140000
 DTEND:20270130T170000
 SUMMARY:Super Mega Raid Day
@@ -1191,7 +1118,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_master-league@pogo-
  event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270202T210000Z
 DTEND:20270209T210000Z
 SUMMARY:Great League: Mega Edition and Master League | Daydream Destination
@@ -1209,7 +1136,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:february-communityday2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270206T140000
 DTEND:20270206T170000
 SUMMARY:February Community Day
@@ -1230,7 +1157,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-leag
  ue-edition_2027-go-euic-cup@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270209T210000Z
 DTEND:20270216T210000Z
 SUMMARY:Ultra League: Mega Edition\, Love Cup: Great League Edition\, and 2
@@ -1249,7 +1176,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raid-day-february-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270213T140000
 DTEND:20270213T170000
 SUMMARY:Raid Day
@@ -1269,7 +1196,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2027-02-16@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270216T100000
 DTEND:20270221T200000
 SUMMARY:Choose Your Path: Daydream Destinations (February 16\, 2027)
@@ -1293,7 +1220,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-gre
  at-league-edition_2027-go-euic-cup@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270216T210000Z
 DTEND:20270223T210000Z
 SUMMARY:Master League: Mega Edition\, Mega Catch Cup: Great League Edition\
@@ -1312,9 +1239,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-go-tour-alola-kaohsiung-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20270218T160000Z
-DTEND:20270221T155959Z
+DTSTAMP:20261204T075356Z
+DTSTART:20270219T010000Z
+DTEND:20270221T090000Z
 SUMMARY:Pokémon GO Tour: Alola - Kaohsiung 2027
 DESCRIPTION:Pokémon GO Tour\n📍 In person: Kaohsiung\, Taiwan\nDetails: 
  https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027/
@@ -1332,10 +1259,35 @@ DESCRIPTION:Pokémon GO Tour: Alola - Kaohsiung 2027 tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ultra-night-pokemon-go-tour-alola-kaohsiung-2027@pogo-event-radar
+DTSTAMP:20261204T075356Z
+DTSTART:20270219T090000Z
+DTEND:20270221T110000Z
+SUMMARY:Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027
+DESCRIPTION:Pokémon GO Tour\n📍 In person: Kaohsiung\, Taiwan\nDetails: 
+ https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-kaohsiung-20
+ 27/
+URL:https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-kaohsiung
+ -2027/
+LOCATION:Kaohsiung\, Taiwan
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027 in 1 ho
+ ur
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027 tomorro
+ w
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:pokemon-go-tour-alola-los-angeles-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20270219T080000Z
-DTEND:20270222T075959Z
+DTSTAMP:20261204T075356Z
+DTSTART:20270219T170000Z
+DTEND:20270222T010000Z
 SUMMARY:Pokémon GO Tour: Alola - Los Angeles 2027
 DESCRIPTION:Pokémon GO Tour\n📍 In person: Los Angeles\, United States\n
  Details: https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-202
@@ -1354,10 +1306,35 @@ DESCRIPTION:Pokémon GO Tour: Alola - Los Angeles 2027 tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ultra-night-pokemon-go-tour-alola-los-angeles-2027@pogo-event-radar
+DTSTAMP:20261204T075356Z
+DTSTART:20270220T020000Z
+DTEND:20270222T040000Z
+SUMMARY:Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027
+DESCRIPTION:Pokémon GO Tour\n📍 In person: Los Angeles\, United States\n
+ Details: https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-los
+ -angeles-2027/
+URL:https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-los-angel
+ es-2027/
+LOCATION:Los Angeles\, United States
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027 in 1 
+ hour
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027 tomor
+ row
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-e
  dition_master-league-mega-edition_mega-catch-cup-great-league-edition@pogo
  -event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270223T210000Z
 DTEND:20270302T210000Z
 SUMMARY:Great League: Mega Edition\, Ultra League: Mega Edition\, Master Le
@@ -1379,9 +1356,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-go-tour-alola-global-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
-DTSTART:20270227T000000
-DTEND:20270228T235959
+DTSTAMP:20261204T075356Z
+DTSTART:20270227T100000
+DTEND:20270228T180000
 SUMMARY:Pokémon GO Tour: Alola - Global 2027
 DESCRIPTION:Pokémon GO Tour\nDetails: https://leekduck.com/events/pokemon-
  go-tour-alola-global-2027/
@@ -1399,7 +1376,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-eta-aquariids-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270503T170000
 DTEND:20270508T235900
 SUMMARY:Minior Showers: Eta Aquariids 2027
@@ -1419,7 +1396,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-southern-delta-aquariids-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270728T170000
 DTEND:20270802T235900
 SUMMARY:Minior Showers: Southern Delta Aquariids 2027
@@ -1440,7 +1417,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-perseids-2027@pogo-event-radar
-DTSTAMP:20261203T071035Z
+DTSTAMP:20261204T075356Z
 DTSTART:20270810T170000
 DTEND:20270815T235900
 SUMMARY:Minior Showers: Perseids 2027
