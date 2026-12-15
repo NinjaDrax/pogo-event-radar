@@ -7,7 +7,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:pokemon-x-adidas-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20260925T100000
 DTEND:20270115T200000
 SUMMARY:adidas × Pokémon Timed Research
@@ -29,7 +29,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:duolingo-timed-research-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261117T100000
 DTEND:20261231T235900
 SUMMARY:Pokémon GO and Duolingo Timed Research
@@ -51,7 +51,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-champions-celebration-event-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261208T100000
 DTEND:20261214T200000
 SUMMARY:Pokémon Champions Celebration Event 2026
@@ -84,7 +84,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-geminids-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261211T170000
 DTEND:20261216T235900
 SUMMARY:Minior Showers: Geminids 2026
@@ -108,43 +108,18 @@ DESCRIPTION:Minior Showers: Geminids 2026 tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:december-communityday2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
-DTSTART:20261212T140000
-DTEND:20261213T170000
-SUMMARY:December Community Day 2026
-DESCRIPTION:Community Day\nPokémon from Community Days in 2026 return for 
- an end of the year celebration!\nFeatured: Vulpix\, Alolan Vulpix\, Grooke
- y\, Scorbunny\, Lechonk\, Tinkatink\, Piplup\, Zorua\, Pawniard\, Sobble\,
-  Nickit\, Frigibax\, Gible\, Deino\nBonuses: Increased Spawns\; 2x XP for 
- catching Pokémon\; 2x Stardust for catching Pokémon\; 1/2 Hatch Distance
-  when Eggs are placed into Incubators during the event period\; 2x Catch C
- andy\; 2x Chance for Trainers level 31 and up to receive Candy XL from cat
- ching Pokémon\; 3-hour Incense**\; 1-hour Lures*\; Up to two Special Trad
- es can be made per day*\; Trades made will require 50% less Stardust*\nDet
- ails: https://leekduck.com/events/december-communityday2026/
-URL:https://leekduck.com/events/december-communityday2026/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:December Community Day 2026 in 1 hour
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:December Community Day 2026 tomorrow
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2026-12-15@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261215T100000
 DTEND:20261221T200000
 SUMMARY:Choose Your Path: Daydream Destinations (December 15\, 2026)
 DESCRIPTION:Choose Your Path\nSelect Explore\, Catch\, or Battle during thi
- s non-event week to shape your Timed Research tasks and bonuses.\nDetails:
-  https://leekduck.com/events/choose-your-path-daydream-destinations-2026-1
- 2-15/
+ s non-event week to shape your Timed Research tasks and bonuses.\nBonuses:
+  Explore (Hatch) — 1/2 Egg Hatch Distance\; Catch (Candy) — Additional
+  Candy for catching Pokémon with Nice Throws or better\; Battle (Team GO 
+ Rocket) — Extra Mysterious Components from Team GO Rocket Grunts\nDetail
+ s: https://leekduck.com/events/choose-your-path-daydream-destinations-2026
+ -12-15/
 URL:https://leekduck.com/events/choose-your-path-daydream-destinations-2026
  -12-15/
 BEGIN:VALARM
@@ -162,7 +137,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clone-special-raid-day-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261219T000000
 DTEND:20261219T235900
 SUMMARY:Clone Special Raid Day
@@ -188,7 +163,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:winter-holiday-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261222T100000
 DTEND:20261228T200000
 SUMMARY:Winter Holiday 2026
@@ -213,7 +188,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:chingling-hatch-day-2026@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261226T110000
 DTEND:20261226T170000
 SUMMARY:Chingling Hatch Day
@@ -238,11 +213,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:new-years-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20261229T100000
 DTEND:20270104T200000
 SUMMARY:New Year's 2027
-DESCRIPTION:Event\nDetails: https://leekduck.com/events/new-years-2027/
+DESCRIPTION:Event\nCelebrate the start of 2027 with branching Timed Researc
+ h\, costumed Pokémon in raids\, a higher Lucky trade limit\, and an incre
+ ased chance to encounter Shiny ...\nEggs: Pichu ✨\, Cleffa ✨\, Igglybu
+ ff ✨\, Togepi ✨\, Tyrogue ✨\, Smoochum ✨\, Elekid ✨\, Magby ✨\
+ , Azurill ✨\, Wynaut ✨\, Budew ✨\, Chingling ✨\, Bonsly ✨\, Happ
+ iny ✨\, Munchlax ✨\, Riolu ✨\, Mantyke ✨\, Toxel ✨\nIn 1-star Ra
+ ids: Party Top Hat Pikachu ✨\, Ribbon Jigglypuff ✨\, New Years Hat Hoo
+ thoot ✨\nThrow Curveballs: Abra ✨\, Galarian Mr. Mime ✨\nSpin PokéS
+ tops: Aipom ✨\, Gardevoir ✨\nUse Berries to Catch Pokémon: Mamoswine 
+ ✨\, Popplio ✨\nShiny: Abra\, Aipom\, Popplio\nBonuses: Increased chanc
+ e to encounter Shiny Abra\nDetails: https://leekduck.com/events/new-years-
+ 2027/
 URL:https://leekduck.com/events/new-years-2027/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -257,27 +243,28 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:january-communitydayclassic2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270102T140000
 DTEND:20270102T170000
-SUMMARY:January Community Day Classic
-DESCRIPTION:Community Day\nDetails: https://leekduck.com/events/january-com
- munitydayclassic2027/
+SUMMARY:Treecko Community Day Classic
+DESCRIPTION:Community Day\nFeatured: Treecko\nBonuses: Increased Spawns\; 3
+ x Catch XP\; 3-hour Incense*\; 1-hour Lures**\nDetails: https://leekduck.c
+ om/events/january-communitydayclassic2027/
 URL:https://leekduck.com/events/january-communitydayclassic2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
-DESCRIPTION:January Community Day Classic in 1 hour
+DESCRIPTION:Treecko Community Day Classic in 1 hour
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:January Community Day Classic tomorrow
+DESCRIPTION:Treecko Community Day Classic tomorrow
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:super-mega-raid-day-january-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270109T140000
 DTEND:20270109T170000
 SUMMARY:Super Mega Raid Day
@@ -297,7 +284,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2027-01-12@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270112T100000
 DTEND:20270118T200000
 SUMMARY:Choose Your Path: Daydream Destinations (January 12\, 2027)
@@ -320,7 +307,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:january-communityday2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270116T140000
 DTEND:20270116T170000
 SUMMARY:January Community Day
@@ -340,7 +327,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:max-battle-day-january-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270123T140000
 DTEND:20270123T170000
 SUMMARY:Max Battle Day
@@ -360,7 +347,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2027-01-26@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270126T100000
 DTEND:20270201T200000
 SUMMARY:Choose Your Path: Daydream Destinations (January 26\, 2027)
@@ -383,7 +370,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:super-mega-raid-day-january-30-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270130T140000
 DTEND:20270130T170000
 SUMMARY:Super Mega Raid Day
@@ -403,7 +390,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:february-communityday2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270206T140000
 DTEND:20270206T170000
 SUMMARY:February Community Day
@@ -423,7 +410,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:raid-day-february-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270213T140000
 DTEND:20270213T170000
 SUMMARY:Raid Day
@@ -443,7 +430,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:choose-your-path-daydream-destinations-2027-02-16@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270216T100000
 DTEND:20270221T200000
 SUMMARY:Choose Your Path: Daydream Destinations (February 16\, 2027)
@@ -466,7 +453,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-go-tour-alola-kaohsiung-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270219T010000Z
 DTEND:20270221T090000Z
 SUMMARY:Pokémon GO Tour: Alola - Kaohsiung 2027
@@ -487,7 +474,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ultra-night-pokemon-go-tour-alola-kaohsiung-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270219T090000Z
 DTEND:20270221T110000Z
 SUMMARY:Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027
@@ -512,7 +499,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-go-tour-alola-los-angeles-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270219T170000Z
 DTEND:20270222T010000Z
 SUMMARY:Pokémon GO Tour: Alola - Los Angeles 2027
@@ -534,7 +521,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ultra-night-pokemon-go-tour-alola-los-angeles-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270220T020000Z
 DTEND:20270222T040000Z
 SUMMARY:Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027
@@ -559,7 +546,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-go-tour-alola-global-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270227T100000
 DTEND:20270228T180000
 SUMMARY:Pokémon GO Tour: Alola - Global 2027
@@ -579,7 +566,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-eta-aquariids-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270503T170000
 DTEND:20270508T235900
 SUMMARY:Minior Showers: Eta Aquariids 2027
@@ -599,7 +586,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-southern-delta-aquariids-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270728T170000
 DTEND:20270802T235900
 SUMMARY:Minior Showers: Southern Delta Aquariids 2027
@@ -620,7 +607,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:minior-showers-perseids-2027@pogo-event-radar
-DTSTAMP:20261214T075104Z
+DTSTAMP:20261215T100322Z
 DTSTART:20270810T170000
 DTEND:20270815T235900
 SUMMARY:Minior Showers: Perseids 2027
