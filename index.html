@@ -187,7 +187,7 @@ select{width:100%;margin-top:10px;font-family:inherit;font-size:14px;padding:10p
   <button data-act="settings" aria-label="Settings"><i class="ti ti-settings"></i></button>
 </nav>
 <script>
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.6.1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D = 864e5;
@@ -195,7 +195,9 @@ const LS = {
   get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const BROWSER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const TZ_ALIAS = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh' };
+const fixTz = z => TZ_ALIAS[z] || z;
+const BROWSER_TZ = fixTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
 const ZONES = [['India','Asia/Kolkata'],['Japan','Asia/Tokyo'],['Mexico','America/Mexico_City'],['USA West · Pier 39','America/Los_Angeles'],['USA East','America/New_York'],['UK','Europe/London'],['Germany','Europe/Berlin'],['Australia','Australia/Sydney'],['Brazil','America/Sao_Paulo'],['Singapore','Asia/Singapore']];
 const TH = {
   cd:     { l:'Community Day',   bg:'#D3E6AE', fg:'#2F4A12', ac:'#6E9A2E', i:'users-group' },
@@ -227,7 +229,7 @@ const tzCountry = z => TZ_COUNTRY[z]
   : /^America\/Argentina\//.test(z) || z === 'America/Buenos_Aires' ? 'Argentina'
   : /^America\/(?:Indiana|Kentucky|North_Dakota)\//.test(z) ? 'United States' : '');
 
-let tz = LS.get('tz', BROWSER_TZ);
+let tz = fixTz(LS.get('tz', BROWSER_TZ));
 let mode = LS.get('mode', 'main');
 let where = LS.get('where', 'all');
 let countryPref = LS.get('country', '');
@@ -266,9 +268,9 @@ const isZoned = s => /Z$|[+-]\d{2}:?\d{2}$/.test(s || '');
 const clean = s => String(s ?? '').replace(/<[^>]*>/g, '').trim();
 
 function times(e) {
-  if (e.scope === 'global' || isZoned(e.start)) return [Date.parse(e.start), Date.parse(e.end)];
+  const one = t => isZoned(t) ? Date.parse(t) : wallStr(t, z);
   const z = e.scope === 'venue' && e.tz ? e.tz : tz;
-  return [wallStr(e.start, z), wallStr(e.end, z)];
+  return [one(e.start), one(e.end)];
 }
 function theme(e) {
   if (e.place?.kind === 'venue' || e.scope === 'venue') return TH.venue;
@@ -518,7 +520,7 @@ function renderList() {
     <button class="chip ${where === 'all' ? 'on' : ''}" data-act="where" data-v="all"><i class="ti ti-world"></i> Everywhere</button>
     <button class="chip ${where === 'mine' ? 'on' : ''}" data-act="where" data-v="mine"><i class="ti ti-home"></i> ${mc ? 'For ' + esc(mc) : 'My country'}</button>
     <button class="chip ${where === 'special' ? 'on' : ''}" data-act="where" data-v="special"><i class="ti ti-map-pin"></i> Special places${specialCount ? ' · ' + specialCount : ''}</button></div>`;
-  const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ZONES.map(z => z[1]));
+  const zones = [...new Set((Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ZONES.map(z => z[1])).map(fixTz))];
   const tzPanel = tzOpen ? `<div class="sec"><div class="h3">Show event times for</div>
     <div class="chips">${ZONES.map(([l, z]) => `<button class="chip ${z === tz ? 'on' : ''}" data-act="zone" data-v="${z}">${l}</button>`).join('')}</div>
     <select id="zsel" aria-label="Other time zone"><option value="">Other time zone…</option>${zones.map(z => `<option value="${z}" ${z === tz ? 'selected' : ''}>${z.replace(/_/g, ' ')}</option>`).join('')}</select>
