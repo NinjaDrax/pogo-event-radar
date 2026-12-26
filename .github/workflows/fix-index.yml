@@ -1,0 +1,71 @@
+name: Fix index.html (one time)
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fix-index.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Update index.html to 2.6.1
+        run: |
+          cat > /tmp/fix.mjs <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          let s = readFileSync('index.html', 'utf8');
+          // Each entry: [text that shows it is already done, old code, new code]
+          const edits = [
+            [`APP_VERSION = '2.6.1'`,
+             `APP_VERSION = '2.6.0'`,
+             `APP_VERSION = '2.6.1'`],
+            [`const fixTz =`,
+             `const BROWSER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';`,
+             [`const TZ_ALIAS = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh' };`,
+              `const fixTz = z => TZ_ALIAS[z] || z;`,
+              `const BROWSER_TZ = fixTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');`].join('\n')],
+            [`let tz = fixTz(`,
+             `let tz = LS.get('tz', BROWSER_TZ);`,
+             `let tz = fixTz(LS.get('tz', BROWSER_TZ));`],
+            [`const one = t => isZoned(t)`,
+             `if (e.scope === 'global' || isZoned(e.start)) return [Date.parse(e.start), Date.parse(e.end)];`,
+             `const one = t => isZoned(t) ? Date.parse(t) : wallStr(t, z);`],
+            [`return [one(e.start), one(e.end)];`,
+             `return [wallStr(e.start, z), wallStr(e.end, z)];`,
+             `return [one(e.start), one(e.end)];`],
+            [`.map(fixTz))];`,
+             `const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ZONES.map(z => z[1]));`,
+             `const zones = [...new Set((Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ZONES.map(z => z[1])).map(fixTz))];`]
+          ];
+          for (const [done, from, to] of edits) {
+            if (s.includes(done)) { console.log('Already done:', done); continue; }
+            if (!s.includes(from)) throw new Error('Could not find: ' + from);
+            s = s.replace(from, () => to);
+            console.log('Fixed:', done);
+          }
+          writeFileSync('index.html', s);
+          EOF
+          node /tmp/fix.mjs
+
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update index.html to 2.6.1"
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then exit 0; fi
+              sleep 5
+            done
+            exit 1
+          fi
