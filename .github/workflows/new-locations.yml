@@ -1,0 +1,234 @@
+name: New My locations page (one time)
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/new-locations.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Build the new page
+        run: |
+          cat > /tmp/places.css <<'EOF'
+          /* locations list */
+          .pladd{background:var(--orange);color:#3B1700;border-radius:999px;padding:11px 17px;font-size:15px;font-weight:600}
+          .pllist{background:#fff;border-radius:22px;padding:2px 14px;margin-top:12px}
+          .plrow{display:flex;align-items:center;gap:8px;padding:14px 0}
+          .plitem + .plitem{border-top:1px solid #EFE8DC}
+          .plmain{flex:1;min-width:0}
+          .plname{font-size:17px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+          .plsub{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:4px;font-size:14px;color:#6E675E}
+          .pltag{display:inline-flex;align-items:center;gap:4px;font-size:12px;border-radius:999px;padding:3px 9px}
+          .plcopy{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#1E1E1E;border:2px solid #1E1E1E}
+          .plcopy.done{background:#1B6B3A;border-color:#1B6B3A;color:#fff}
+          .plcopy svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+          .pldots{width:36px;height:44px;flex-shrink:0;font-size:20px;color:#6E675E}
+          .plmore{display:flex;gap:8px;padding:0 0 14px}
+          .plmore > *{flex:1;background:var(--bg);border-radius:14px;padding:11px 4px;font-size:14px;text-align:center;text-decoration:none}
+          .plmore .del{color:#A32D2D}
+          .pltypes{display:flex;gap:6px}
+          .pltypes .chip{flex:1;padding:10px 6px;font-size:14px}
+          .plnote{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1E1E1E;color:#fff;border-radius:16px;padding:11px 14px;margin-top:12px;font-size:14px}
+          .plnote button{color:#FFD4B5;font-weight:600;padding:4px 8px}
+          EOF
+
+          cat > /tmp/places.js <<'EOF'
+          const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+          const TICK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+          // Short message under the title, with Undo after a delete
+          function placeNote(text, undo = null) {
+            placeMsg = text; undoPlace = undo;
+            clearTimeout(placeTimer);
+            placeTimer = setTimeout(() => { placeMsg = ''; undoPlace = null; if (location.hash === '#places') softRender(); }, 6000);
+          }
+          function savePlace() {
+            const c = parseCoords(pf.coords);
+            if (!c) { pf.msg = 'Add coordinates: tap Find, or paste them like 37.808674, -122.409821'; render(); return; }
+            const name = pf.name.trim() || pf.q.trim() || 'My spot';
+            const old = pf.editing ? places.find(p => p.id === pf.editing) : null;
+            const item = { id: old ? old.id : Date.now().toString(36), name, place: pf.q.trim(), addr: pf.addr || '', lat: c.lat, lng: c.lng, type: pf.type, at: old?.at || Date.now() };
+            places = old ? places.map(p => p.id === old.id ? item : p) : [item, ...places];
+            LS.set('places', places);
+            pf = freshPlaceForm(); pf.type = item.type;
+            pfOpen = false; moreId = null;
+            if (pFilter !== 'all' && pFilter !== item.type) pFilter = 'all';
+            placeNote(`Saved “${name}”`);
+            render();
+            queueOp({ op: 'upsert', item });
+          }
+          function togglePlaceForm() {
+            pfOpen = !pfOpen; moreId = null;
+            if (!pfOpen) pf = freshPlaceForm();
+            render();
+            if (pfOpen) document.querySelector('[data-pf="name"]')?.focus();
+          }
+          function editPlace(id) {
+            const p = places.find(x => x.id === id);
+            if (!p) return;
+            pf = { ...freshPlaceForm(), editing: p.id, name: p.name, q: p.place || '', addr: p.addr || '', coords: coordStr(p), type: PT[p.type] ? p.type : 'events' };
+            pfOpen = true; moreId = null;
+            render();
+            document.getElementById('pform')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          function deletePlace(id) {
+            const p = places.find(x => x.id === id);
+            if (!p) return;
+            places = places.filter(x => x.id !== id);
+            LS.set('places', places);
+            if (pf.editing === id) { pf = freshPlaceForm(); pfOpen = false; }
+            moreId = null;
+            placeNote(`Deleted “${p.name}”`, p);
+            render();
+            queueOp({ op: 'delete', id });
+          }
+          function undoDelete() {
+            const p = undoPlace;
+            if (!p) return;
+            places = byNewest([p, ...places.filter(x => x.id !== p.id)]);
+            LS.set('places', places);
+            placeNote(`Restored “${p.name}”`);
+            render();
+            queueOp({ op: 'upsert', item: p });
+          }
+          async function copyText(t) {
+            try { await navigator.clipboard.writeText(t); return true; } catch {}
+            const ta = Object.assign(document.createElement('textarea'), { value: t });
+            ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+            document.body.appendChild(ta); ta.select();
+            let ok = false; try { ok = document.execCommand('copy'); } catch {}
+            ta.remove(); return ok;
+          }
+          async function copyPlace(id) {
+            const p = places.find(x => x.id === id);
+            if (!p) return;
+            const ok = await copyText(coordStr(p));
+            if (!ok) { prompt('Copy these coordinates:', coordStr(p)); return; }
+            copiedId = id; render();
+            setTimeout(() => { if (copiedId === id) { copiedId = null; softRender(); } }, 1600);
+          }
+          // The place you typed, or the country from the search result
+          function placeText(p) {
+            if (p.place && p.place.toLowerCase() !== String(p.name).toLowerCase()) return p.place;
+            return p.addr ? p.addr.split(',').pop().trim() : '';
+          }
+          function placeRow(p) {
+            const t = PT[p.type] || PT.events, copied = copiedId === p.id, open = moreId === p.id, spot = placeText(p);
+            return `<div class="plitem"><div class="plrow">
+              <div class="plmain"><div class="plname">${esc(p.name)}</div>
+                <div class="plsub"><span class="pltag" style="background:${t.bg};color:${t.fg}"><i class="ti ti-${t.i}"></i>${t.l}</span>${spot ? `<span>${esc(spot)}</span>` : ''}</div></div>
+              <button class="plcopy${copied ? ' done' : ''}" data-act="pcopy" data-v="${esc(p.id)}" aria-label="${copied ? 'Copied' : 'Copy coordinates for ' + esc(p.name)}">${copied ? TICK_ICON : COPY_ICON}</button>
+              <button class="pldots" data-act="pmore" data-v="${esc(p.id)}" aria-expanded="${open}" aria-label="More options for ${esc(p.name)}"><i class="ti ti-dots-vertical"></i></button></div>
+              ${open ? `<div class="plmore">
+                <a href="https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lng}" target="_blank" rel="noopener">Maps</a>
+                <button data-act="pedit" data-v="${esc(p.id)}">Edit</button>
+                <button class="del" data-act="pdel" data-v="${esc(p.id)}">Delete</button></div>` : ''}</div>`;
+          }
+          function placeForm() {
+            const results = pf.results.length ? `<div class="res">${pf.results.map((r, i) => `<button data-act="ppick" data-v="${i}"><b>${esc(r.name)}</b><br><span class="muted">${esc(r.addr)}</span></button>`).join('')}</div>` : '';
+            return `<div class="sec pform" id="pform">
+              <div class="h3" style="margin:0">${pf.editing ? 'Edit location' : 'Add a location'}</div>
+              <label class="lbl" for="plname">Name</label>
+              <input class="inp" id="plname" data-pf="name" value="${esc(pf.name)}" placeholder="New York 3" autocomplete="off">
+              <label class="lbl" for="plplace">Place</label>
+              <div class="row" style="margin-top:0">
+                <input class="inp" id="plplace" data-pf="q" value="${esc(pf.q)}" placeholder="Tokyo, Pier 39…" autocomplete="off" enterkeyhint="search">
+                <button class="btn dark" data-act="psearch"><i class="ti ti-search"></i>${pf.searching ? 'Finding…' : 'Find'}</button></div>
+              ${results}
+              <label class="lbl" for="plcoords">Coordinates</label>
+              <input class="inp" id="plcoords" data-pf="coords" value="${esc(pf.coords)}" placeholder="Filled in by Find, or paste them" autocomplete="off">
+              <div class="lbl">Tag</div>
+              <div class="pltypes">${Object.entries(PT).map(([k, v]) => `<button class="chip ${k === pf.type ? 'on' : ''}" data-act="ptag" data-v="${k}" aria-pressed="${k === pf.type}">${v.l}</button>`).join('')}</div>
+              ${pf.msg ? `<p class="note" style="color:var(--ink)">${esc(pf.msg)}</p>` : ''}
+              <div class="row" style="margin-top:14px">
+                <button class="btn soft" data-act="pcancel">Cancel</button>
+                <button class="btn" data-act="psave" style="flex:1;background:var(--orange);color:#3B1700;font-weight:600">${pf.editing ? 'Save changes' : 'Save location'}</button></div>
+              <p class="note" style="font-size:11px">Place search by OpenStreetMap.</p></div>`;
+          }
+          function renderPlaces() {
+            const count = k => places.filter(p => p.type === k).length;
+            const shown = places.filter(p => pFilter === 'all' || p.type === pFilter);
+            const filters = places.length ? `<div class="chips wchips" style="margin-top:16px">
+              <button class="chip ${pFilter === 'all' ? 'on' : ''}" data-act="pfilter" data-v="all">All ${places.length}</button>
+              ${Object.entries(PT).map(([k, v]) => `<button class="chip ${pFilter === k ? 'on' : ''}" data-act="pfilter" data-v="${k}">${v.l} ${count(k)}</button>`).join('')}</div>` : '';
+            const list = !places.length ? `<div class="empty" style="margin-top:16px">No saved locations yet. Tap Add to save one.</div>`
+              : shown.length ? `<div class="pllist">${shown.map(placeRow).join('')}</div>`
+              : `<div class="empty" style="margin-top:12px">No ${PT[pFilter].l.toLowerCase()} locations yet.</div>`;
+            const note = placeMsg ? `<div class="plnote" role="status"><span>${esc(placeMsg)}</span>${undoPlace ? '<button data-act="pundo">Undo</button>' : ''}</div>` : '';
+            const backedUp = sync && !syncErr;
+            return `<div class="between"><div class="h1">My locations</div>
+              <button class="pladd" data-act="padd" aria-expanded="${pfOpen}">${pfOpen ? 'Close' : '+ Add'}</button></div>
+            ${updBanner()}
+            ${backedUp ? '' : syncChip()}
+            ${note}
+            ${pfOpen ? placeForm() : ''}
+            ${filters}
+            ${list}
+            ${backedUp ? syncChip() : ''}`;
+          }
+
+          EOF
+
+          cat > /tmp/update.mjs <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          let s = readFileSync('index.html', 'utf8');
+          if (s.includes("APP_VERSION = '2.6.2'")) { console.log('Already on 2.6.2'); process.exit(0); }
+          const swap = (from, to) => {
+            if (s.split(from).length !== 2) throw new Error('Expected to find this once: ' + from);
+            s = s.replace(from, () => to);
+          };
+          const css = readFileSync('/tmp/places.css', 'utf8'), js = readFileSync('/tmp/places.js', 'utf8');
+
+          swap("APP_VERSION = '2.6.1'", "APP_VERSION = '2.6.2'");
+          swap('/* day overview */', css + '/* day overview */');
+          swap("let pFilter = 'all', copiedId = null;",
+            "let pFilter = 'all', copiedId = null;\nlet pfOpen = false, moreId = null, placeMsg = '', undoPlace = null, placeTimer = 0;");
+          swap("case 'pcancel': pf = freshPlaceForm(); render(); break;",
+            ["case 'pcancel': pf = freshPlaceForm(); pfOpen = false; render(); break;",
+             "    case 'padd': togglePlaceForm(); break;",
+             "    case 'pmore': moreId = moreId === v ? null : v; render(); break;",
+             "    case 'ptag': pf.type = v; render(); break;",
+             "    case 'pundo': undoDelete(); break;"].join('\n'));
+
+          const a = s.indexOf('function savePlace() {'), b = s.indexOf('/* ---------- settings view ---------- */');
+          if (a < 0 || b < a) throw new Error('Could not find the My locations code');
+          s = s.slice(0, a) + js + s.slice(b);
+
+          // Check the code before saving anything
+          const code = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>'));
+          writeFileSync('/tmp/check.js', code);
+          execFileSync('node', ['--check', '/tmp/check.js'], { stdio: 'inherit' });
+          writeFileSync('index.html', s);
+          console.log('index.html is now 2.6.2');
+          EOF
+          node /tmp/update.mjs
+
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "Nothing to change"; exit 0; fi
+          git commit -m "New My locations page (2.6.2)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              gh workflow run update.yml --ref main
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
