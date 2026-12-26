@@ -136,6 +136,26 @@ select{width:100%;margin-top:10px;font-family:inherit;font-size:14px;padding:10p
 .pdot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:7px 12px;border-radius:999px;margin-top:10px;text-align:left}
 .sync.ok{background:#DDF5E6;color:#1B6B3A}.sync.busy{background:#EAE6FB;color:#34296B}.sync.warn{background:#FDDCC4;color:#6B3410}
+/* locations list */
+.pladd{background:var(--orange);color:#3B1700;border-radius:999px;padding:11px 17px;font-size:15px;font-weight:600}
+.pllist{background:#fff;border-radius:22px;padding:2px 14px;margin-top:12px}
+.plrow{display:flex;align-items:center;gap:8px;padding:14px 0}
+.plitem + .plitem{border-top:1px solid #EFE8DC}
+.plmain{flex:1;min-width:0}
+.plname{font-size:17px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.plsub{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:4px;font-size:14px;color:#6E675E}
+.pltag{display:inline-flex;align-items:center;gap:4px;font-size:12px;border-radius:999px;padding:3px 9px}
+.plcopy{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#1E1E1E;border:2px solid #1E1E1E}
+.plcopy.done{background:#1B6B3A;border-color:#1B6B3A;color:#fff}
+.plcopy svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pldots{width:36px;height:44px;flex-shrink:0;font-size:20px;color:#6E675E}
+.plmore{display:flex;gap:8px;padding:0 0 14px}
+.plmore > *{flex:1;background:var(--bg);border-radius:14px;padding:11px 4px;font-size:14px;text-align:center;text-decoration:none}
+.plmore .del{color:#A32D2D}
+.pltypes{display:flex;gap:6px}
+.pltypes .chip{flex:1;padding:10px 6px;font-size:14px}
+.plnote{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1E1E1E;color:#fff;border-radius:16px;padding:11px 14px;margin-top:12px;font-size:14px}
+.plnote button{color:#FFD4B5;font-weight:600;padding:4px 8px}
 /* day overview */
 .today{background:#fff;border-radius:26px;padding:16px;margin-top:14px}
 .verdict{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;font-size:14px;margin:10px 0 2px}
@@ -187,7 +207,7 @@ select{width:100%;margin-top:10px;font-family:inherit;font-size:14px;padding:10p
   <button data-act="settings" aria-label="Settings"><i class="ti ti-settings"></i></button>
 </nav>
 <script>
-const APP_VERSION = '2.6.1';
+const APP_VERSION = '2.6.2';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D = 864e5;
@@ -247,6 +267,7 @@ let places = LS.get('places', []);
 const freshPlaceForm = () => ({ editing: null, name: '', q: '', addr: '', coords: '', type: 'raids', results: [], searching: false, msg: '' });
 let pf = freshPlaceForm();
 let pFilter = 'all', copiedId = null;
+let pfOpen = false, moreId = null, placeMsg = '', undoPlace = null, placeTimer = 0;
 let sync = LS.get('sheetSync', null);          // { url, key, sheet }
 let queue = LS.get('placeQueue', []);          // changes not yet saved to the sheet
 let syncAt = LS.get('syncAt', 0), syncBusy = false, syncErr = '';
@@ -1005,6 +1026,14 @@ function pickResult(i) {
   pf.msg = '✓ Coordinates filled in. Tap Save.';
   render();
 }
+const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+const TICK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+// Short message under the title, with Undo after a delete
+function placeNote(text, undo = null) {
+  placeMsg = text; undoPlace = undo;
+  clearTimeout(placeTimer);
+  placeTimer = setTimeout(() => { placeMsg = ''; undoPlace = null; if (location.hash === '#places') softRender(); }, 6000);
+}
 function savePlace() {
   const c = parseCoords(pf.coords);
   if (!c) { pf.msg = 'Add coordinates: tap Find, or paste them like 37.808674, -122.409821'; render(); return; }
@@ -1013,26 +1042,46 @@ function savePlace() {
   const item = { id: old ? old.id : Date.now().toString(36), name, place: pf.q.trim(), addr: pf.addr || '', lat: c.lat, lng: c.lng, type: pf.type, at: old?.at || Date.now() };
   places = old ? places.map(p => p.id === old.id ? item : p) : [item, ...places];
   LS.set('places', places);
-  const type = item.type;
-  pf = freshPlaceForm(); pf.type = type; pf.msg = `Saved “${name}”.`;
+  pf = freshPlaceForm(); pf.type = item.type;
+  pfOpen = false; moreId = null;
+  if (pFilter !== 'all' && pFilter !== item.type) pFilter = 'all';
+  placeNote(`Saved “${name}”`);
   render();
   queueOp({ op: 'upsert', item });
+}
+function togglePlaceForm() {
+  pfOpen = !pfOpen; moreId = null;
+  if (!pfOpen) pf = freshPlaceForm();
+  render();
+  if (pfOpen) document.querySelector('[data-pf="name"]')?.focus();
 }
 function editPlace(id) {
   const p = places.find(x => x.id === id);
   if (!p) return;
-  pf = { ...freshPlaceForm(), editing: p.id, name: p.name, q: p.place || '', addr: p.addr || '', coords: coordStr(p), type: p.type };
+  pf = { ...freshPlaceForm(), editing: p.id, name: p.name, q: p.place || '', addr: p.addr || '', coords: coordStr(p), type: PT[p.type] ? p.type : 'events' };
+  pfOpen = true; moreId = null;
   render();
   document.getElementById('pform')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function deletePlace(id) {
   const p = places.find(x => x.id === id);
-  if (!p || !confirm(`Delete “${p.name}”?`)) return;
+  if (!p) return;
   places = places.filter(x => x.id !== id);
   LS.set('places', places);
-  if (pf.editing === id) pf = freshPlaceForm();
+  if (pf.editing === id) { pf = freshPlaceForm(); pfOpen = false; }
+  moreId = null;
+  placeNote(`Deleted “${p.name}”`, p);
   render();
   queueOp({ op: 'delete', id });
+}
+function undoDelete() {
+  const p = undoPlace;
+  if (!p) return;
+  places = byNewest([p, ...places.filter(x => x.id !== p.id)]);
+  LS.set('places', places);
+  placeNote(`Restored “${p.name}”`);
+  render();
+  queueOp({ op: 'upsert', item: p });
 }
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); return true; } catch {}
@@ -1050,56 +1099,64 @@ async function copyPlace(id) {
   copiedId = id; render();
   setTimeout(() => { if (copiedId === id) { copiedId = null; softRender(); } }, 1600);
 }
-function placeCard(p) {
-  const t = PT[p.type] || PT.events, copied = copiedId === p.id;
-  return `<div class="ev pcard" style="background:${t.bg};color:${t.fg}">
-    <div class="between"><span class="tag"><i class="ti ti-${t.i}"></i>${t.l}</span>
-      <div class="row" style="gap:6px"><button class="pbtn" data-act="pedit" data-v="${esc(p.id)}" aria-label="Edit"><i class="ti ti-pencil"></i></button><button class="pbtn" data-act="pdel" data-v="${esc(p.id)}" aria-label="Delete"><i class="ti ti-trash"></i></button></div></div>
-    <div class="name">${esc(p.name)}</div>
-    ${p.place && p.place !== p.name ? `<div style="font-size:13.5px"><i class="ti ti-map-pin"></i> ${esc(p.place)}</div>` : ''}
-    ${p.addr ? `<div style="font-size:11.5px;opacity:.75;margin-top:3px">${esc(p.addr)}</div>` : ''}
-    <div class="coord"><span>${coordStr(p)}</span><button class="icb${copied ? ' done' : ''}" data-act="pcopy" data-v="${esc(p.id)}" aria-label="Copy coordinates"><i class="ti ti-${copied ? 'check' : 'copy'}"></i></button></div>
-    <div class="between" style="margin-top:10px;font-size:12.5px">
-      <a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i> Open in Maps</a>
-      <span>${copied ? 'Copied!' : ''}</span></div></div>`;
+// The place you typed, or the country from the search result
+function placeText(p) {
+  if (p.place && p.place.toLowerCase() !== String(p.name).toLowerCase()) return p.place;
+  return p.addr ? p.addr.split(',').pop().trim() : '';
+}
+function placeRow(p) {
+  const t = PT[p.type] || PT.events, copied = copiedId === p.id, open = moreId === p.id, spot = placeText(p);
+  return `<div class="plitem"><div class="plrow">
+    <div class="plmain"><div class="plname">${esc(p.name)}</div>
+      <div class="plsub"><span class="pltag" style="background:${t.bg};color:${t.fg}"><i class="ti ti-${t.i}"></i>${t.l}</span>${spot ? `<span>${esc(spot)}</span>` : ''}</div></div>
+    <button class="plcopy${copied ? ' done' : ''}" data-act="pcopy" data-v="${esc(p.id)}" aria-label="${copied ? 'Copied' : 'Copy coordinates for ' + esc(p.name)}">${copied ? TICK_ICON : COPY_ICON}</button>
+    <button class="pldots" data-act="pmore" data-v="${esc(p.id)}" aria-expanded="${open}" aria-label="More options for ${esc(p.name)}"><i class="ti ti-dots-vertical"></i></button></div>
+    ${open ? `<div class="plmore">
+      <a href="https://www.google.com/maps/search/?api=1&query=${+p.lat},${+p.lng}" target="_blank" rel="noopener">Maps</a>
+      <button data-act="pedit" data-v="${esc(p.id)}">Edit</button>
+      <button class="del" data-act="pdel" data-v="${esc(p.id)}">Delete</button></div>` : ''}</div>`;
 }
 function placeForm() {
-  const t = PT[pf.type];
   const results = pf.results.length ? `<div class="res">${pf.results.map((r, i) => `<button data-act="ppick" data-v="${i}"><b>${esc(r.name)}</b><br><span class="muted">${esc(r.addr)}</span></button>`).join('')}</div>` : '';
   return `<div class="sec pform" id="pform">
-    <div class="between"><div class="h3" style="margin:0">${pf.editing ? 'Edit location' : 'Add a location'}</div>
-      ${pf.editing || pf.name || pf.q || pf.coords ? '<button class="muted" data-act="pcancel" style="font-size:12.5px">Clear</button>' : ''}</div>
-    <div class="row">
-      <input class="inp" data-pf="name" aria-label="Name" value="${esc(pf.name)}" placeholder="Name" autocomplete="off">
-      <select class="inp ptype" id="ptype" aria-label="Type" style="box-shadow:inset 4px 0 0 ${t.ac}">${Object.entries(PT).map(([k, v]) => `<option value="${k}" ${k === pf.type ? 'selected' : ''}>${v.e} ${v.l}</option>`).join('')}</select></div>
-    <div class="row">
-      <input class="inp" data-pf="q" aria-label="Place" value="${esc(pf.q)}" placeholder="Place: Tokyo, Pier 39…" autocomplete="off" enterkeyhint="search">
-      <button class="btn dark" data-act="psearch">${pf.searching ? '<i class="ti ti-loader-2"></i>' : '<i class="ti ti-search"></i>'}Find</button></div>
+    <div class="h3" style="margin:0">${pf.editing ? 'Edit location' : 'Add a location'}</div>
+    <label class="lbl" for="plname">Name</label>
+    <input class="inp" id="plname" data-pf="name" value="${esc(pf.name)}" placeholder="New York 3" autocomplete="off">
+    <label class="lbl" for="plplace">Place</label>
+    <div class="row" style="margin-top:0">
+      <input class="inp" id="plplace" data-pf="q" value="${esc(pf.q)}" placeholder="Tokyo, Pier 39…" autocomplete="off" enterkeyhint="search">
+      <button class="btn dark" data-act="psearch"><i class="ti ti-search"></i>${pf.searching ? 'Finding…' : 'Find'}</button></div>
     ${results}
-    <div class="row">
-      <input class="inp mono" data-pf="coords" aria-label="Coordinates" value="${esc(pf.coords)}" placeholder="lat, lng" autocomplete="off">
-      <button class="btn" data-act="psave" style="background:var(--orange);color:#fff"><i class="ti ti-device-floppy"></i>${pf.editing ? 'Update' : 'Save'}</button></div>
+    <label class="lbl" for="plcoords">Coordinates</label>
+    <input class="inp" id="plcoords" data-pf="coords" value="${esc(pf.coords)}" placeholder="Filled in by Find, or paste them" autocomplete="off">
+    <div class="lbl">Tag</div>
+    <div class="pltypes">${Object.entries(PT).map(([k, v]) => `<button class="chip ${k === pf.type ? 'on' : ''}" data-act="ptag" data-v="${k}" aria-pressed="${k === pf.type}">${v.l}</button>`).join('')}</div>
     ${pf.msg ? `<p class="note" style="color:var(--ink)">${esc(pf.msg)}</p>` : ''}
-    <p class="note" style="font-size:11px">Find uses OpenStreetMap. You can also paste coordinates from Google Maps.</p></div>`;
+    <div class="row" style="margin-top:14px">
+      <button class="btn soft" data-act="pcancel">Cancel</button>
+      <button class="btn" data-act="psave" style="flex:1;background:var(--orange);color:#3B1700;font-weight:600">${pf.editing ? 'Save changes' : 'Save location'}</button></div>
+    <p class="note" style="font-size:11px">Place search by OpenStreetMap.</p></div>`;
 }
 function renderPlaces() {
-  const counts = Object.fromEntries(Object.keys(PT).map(k => [k, places.filter(p => p.type === k).length]));
+  const count = k => places.filter(p => p.type === k).length;
   const shown = places.filter(p => pFilter === 'all' || p.type === pFilter);
-  const filters = places.length ? `<div class="chips wchips" style="margin:14px 0 10px">
-    <button class="chip ${pFilter === 'all' ? 'on' : ''}" data-act="pfilter" data-v="all">All · ${places.length}</button>
-    ${Object.entries(PT).map(([k, v]) => `<button class="chip ${pFilter === k ? 'on' : ''}" data-act="pfilter" data-v="${k}"><span class="pdot" style="background:${v.ac}"></span> ${v.l} · ${counts[k]}</button>`).join('')}</div>` : '';
-  const list = !places.length
-    ? `<div class="empty" style="margin-top:16px">No saved locations yet. Add one below.</div>`
-    : shown.length ? shown.map(placeCard).join('')
-    : `<div class="empty">No ${PT[pFilter].l.toLowerCase()} locations yet.</div>`;
-  return `<div class="between"><button class="circle" data-act="home" aria-label="Back"><i class="ti ti-arrow-left"></i></button><span></span></div>
-  <div class="h1" style="margin-top:14px">My locations</div>
-  <p class="muted" style="font-size:13.5px;margin:6px 0 0">Save spots for coins, raids and events. Copy the coordinates with one tap.</p>
-  ${syncChip()}
+  const filters = places.length ? `<div class="chips wchips" style="margin-top:16px">
+    <button class="chip ${pFilter === 'all' ? 'on' : ''}" data-act="pfilter" data-v="all">All ${places.length}</button>
+    ${Object.entries(PT).map(([k, v]) => `<button class="chip ${pFilter === k ? 'on' : ''}" data-act="pfilter" data-v="${k}">${v.l} ${count(k)}</button>`).join('')}</div>` : '';
+  const list = !places.length ? `<div class="empty" style="margin-top:16px">No saved locations yet. Tap Add to save one.</div>`
+    : shown.length ? `<div class="pllist">${shown.map(placeRow).join('')}</div>`
+    : `<div class="empty" style="margin-top:12px">No ${PT[pFilter].l.toLowerCase()} locations yet.</div>`;
+  const note = placeMsg ? `<div class="plnote" role="status"><span>${esc(placeMsg)}</span>${undoPlace ? '<button data-act="pundo">Undo</button>' : ''}</div>` : '';
+  const backedUp = sync && !syncErr;
+  return `<div class="between"><div class="h1">My locations</div>
+    <button class="pladd" data-act="padd" aria-expanded="${pfOpen}">${pfOpen ? 'Close' : '+ Add'}</button></div>
   ${updBanner()}
+  ${backedUp ? '' : syncChip()}
+  ${note}
+  ${pfOpen ? placeForm() : ''}
   ${filters}
   ${list}
-  ${placeForm()}`;
+  ${backedUp ? syncChip() : ''}`;
 }
 
 /* ---------- settings view ---------- */
@@ -1276,7 +1333,11 @@ document.addEventListener('click', ev => {
     case 'psearch': searchPlace(); break;
     case 'ppick': pickResult(+v); break;
     case 'psave': savePlace(); break;
-    case 'pcancel': pf = freshPlaceForm(); render(); break;
+    case 'pcancel': pf = freshPlaceForm(); pfOpen = false; render(); break;
+    case 'padd': togglePlaceForm(); break;
+    case 'pmore': moreId = moreId === v ? null : v; render(); break;
+    case 'ptag': pf.type = v; render(); break;
+    case 'pundo': undoDelete(); break;
     case 'pedit': editPlace(v); break;
     case 'pdel': deletePlace(v); break;
     case 'pcopy': copyPlace(v); break;
