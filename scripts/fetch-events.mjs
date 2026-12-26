@@ -10,7 +10,7 @@ import * as cheerio from 'cheerio';
 import { buildPokedex } from './pokedex.mjs';
 
 const FEED = 'https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/';
-const OFFICIAL_NEWS = 'https://pokemongolive.com/news';
+const OFFICIAL_NEWS = 'https://pokemongo.com/news';
 const HEADERS = { 'User-Agent': 'pogo-event-radar/1.1 (personal GitHub Pages tracker)' };
 const H = 36e5, D = 24 * H;
 
@@ -229,19 +229,29 @@ async function getOfficialPosts() {
   const html = await r.text();
   const posts = new Map();
   const add = (href, title = '') => {
-    const url = new URL(href, 'https://pokemongolive.com').href;
-    const slug = url.split('/post/')[1] || '';
-    const prev = posts.get(url)?.text || '';
-    posts.set(url, { url, text: norm(`${slug.replace(/[-/]/g, ' ')} ${title.replace(/<[^>]+>/g, ' ')} ${prev}`) });
+    let u;
+    try { u = new URL(href, OFFICIAL_NEWS); } catch { return; }
+    if (!/(?:^|\.)pokemongo(?:live)?\.com$/.test(u.hostname)) return;
+    const slug = u.pathname.match(/\/(?:news|post)\/([^/]+)/)?.[1];
+    if (!slug) return;
+    const prev = posts.get(slug)?.text || '';
+    posts.set(slug, {
+      slug,
+      url: `https://pokemongo.com/news/${slug}`,
+      text: norm(`${slug.replace(/[-_]/g, ' ')} ${title.replace(/<[^>]+>/g, ' ')} ${prev}`)
+    });
   };
-  for (const m of html.matchAll(/<a[^>]+href="([^"]*\/post\/[^"#?]+)"[^>]*>([\s\S]*?)<\/a>/gi)) add(m[1], m[2]);
-  for (const m of html.matchAll(/["'](\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?post\/[a-z0-9-]+\/?)["']/gi)) add(m[1]);
+  for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]*\/(?:news|post)\/[^"#?]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)) add(m[1], m[2]);
+  for (const m of html.matchAll(/["'](\/(?:[a-z]{2}(?:[-_][a-z]{2,4})?\/)?(?:news|post)\/[a-z0-9_-]+)/gi)) add(m[1]);
   console.log(`Official news page: HTTP ${r.status}, ${html.length} bytes, ${posts.size} post links`);
   return [...posts.values()];
 }
-function findOfficial(name, posts) {
+function findOfficial(name, posts, id) {
+  // Best case: LeekDuck and the official site use the same page name
+  const exact = posts.find(p => p.slug === id);
+  if (exact) return exact.url;
   const words = [...new Set(norm(name).split(' ').filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)))];
-  if (!words.length || !posts.length) return null;
+  if (words.length < 2 || !posts.length) return null; // one word is too weak to confirm an event
   let best = null, bestScore = 0;
   for (const p of posts) {
     const hay = ` ${p.text} `;
@@ -255,9 +265,17 @@ function findOfficial(name, posts) {
 const [raw, raids, eggs, research] = await Promise.all([
   getJSON('events.min.json', true), getJSON('raids.min.json'), getJSON('eggs.min.json'), getJSON('research.min.json')
 ]);
+// Never overwrite good data with an empty feed
+if (!Array.isArray(raw) || !raw.length) throw new Error('Event feed is empty, keeping the previous data');
 
 const previous = new Map();
 try { for (const e of JSON.parse(await readFile('data/events.json', 'utf8')).events || []) previous.set(e.id, e); } catch {}
+// Last saved raids/eggs/research, used when a feed is down
+const oldGroup = key => {
+  const g = [...previous.values()].flatMap(p => p.groups || []).find(o => o.key === key);
+  if (g) console.warn(`No new data for ${key}, keeping the previous list`);
+  return g || null;
+};
 
 let posts = [], officialStatus = 'ok';
 try { posts = await getOfficialPosts(); console.log(`Official news: ${posts.length} posts found`); }
@@ -325,7 +343,7 @@ const events = raw
 
     // Where it happens
     const place = placeOf(e, `${desc} ${e.heading || ''}`);
-    let scope = isZoned(e.start) ? 'global' : 'local', tz = null;
+    let scope = isZoned(e.start) && isZoned(e.end) ? 'global' : 'local', tz = null;
     if (place?.kind === 'venue' && place.tz) { scope = 'venue'; tz = place.tz; }
 
     // Max Mondays stay on the radar until the "through" date
@@ -336,7 +354,7 @@ const events = raw
 
     const groups = [
       group('featured', 'Featured', 'star', [
-        ...(x.communityday?.spawns || []),
+        ...(x.communityday?.spawns || []).map(p => ({ ...p, canBeShiny: true })), // the feed leaves this out
         ...(x.spotlight ? (x.spotlight.list?.length ? x.spotlight.list : [x.spotlight]) : [])
       ]),
       group('raids', 'Raid bosses', 'shield', x.raidbattles?.bosses),
@@ -346,11 +364,11 @@ const events = raw
     if (page && !groups.length) groups.push(...page.groups.map(g => timeGroup(g, e)));
 
     if (live && LIVE_EXTRAS.has(type)) {
-      if (!x.raidbattles?.bosses?.length) groups.push(group('raids-now', 'Raids right now', 'shield', raids, p => p.tier));
-      groups.push(group('eggs-now', 'Eggs right now', 'egg', eggs, p => p.eggType ? p.eggType + (p.isAdventureSync ? ' · Adventure Sync' : '') : ''));
+      if (!x.raidbattles?.bosses?.length) groups.push(group('raids-now', 'Raids right now', 'shield', raids, p => p.tier) || oldGroup('raids-now'));
+      groups.push(group('eggs-now', 'Eggs right now', 'egg', eggs, p => p.eggType ? p.eggType + (p.isAdventureSync ? ' · Adventure Sync' : '') : '') || oldGroup('eggs-now'));
       // Each research task becomes a heading with its reward Pokémon under it (HTML tags removed)
       const tasks = research.flatMap(r => (r.rewards || []).map(p => ({ ...p, task: stripTags(r.text) })));
-      groups.push(group('research-now', 'Field research right now', 'map-search', tasks, p => p.task));
+      groups.push(group('research-now', 'Field research right now', 'map-search', tasks, p => p.task) || oldGroup('research-now'));
     }
 
     let bonuses = [
@@ -364,7 +382,7 @@ const events = raw
       for (const t of step.tasks || []) if (t.reward?.text) rewards.push({ text: t.reward.text, image: t.reward.image || '' });
     }
 
-    let official = findOfficial(e.name, posts);
+    let official = findOfficial(e.name, posts, e.eventID);
     if (!official && officialStatus !== 'ok') official = prev?.official || null;
 
     const placeOut = !place ? null : place.kind === 'venue'
@@ -416,7 +434,7 @@ function fold(line) {
   return out.join('\r\n ');
 }
 function icsTimes(e) {
-  if (isZoned(e.start)) return [icsUTC(Date.parse(e.start)), icsUTC(Date.parse(e.end))];       // exact moment
+  if (isZoned(e.start) && isZoned(e.end)) return [icsUTC(Date.parse(e.start)), icsUTC(Date.parse(e.end))]; // exact moment
   if (e.scope === 'venue' && e.tz) return [icsUTC(wallStr(e.start, e.tz)), icsUTC(wallStr(e.end, e.tz))]; // venue clock
   return [icsFloat(e.start), icsFloat(e.end)];                                                  // same clock time everywhere
 }
@@ -466,6 +484,13 @@ console.log(`Saved ${events.length} events (${events.filter(e => e.main).length}
 /* ---------- Pokémon page data ---------- */
 try {
   const dex = await buildPokedex(raids);
+  // Raid feed down? Keep the last known raid bosses
+  if (!dex.raids.length) {
+    try {
+      const old = JSON.parse(await readFile('data/pokedex.json', 'utf8')).raids;
+      if (old?.length) { dex.raids = old; console.warn('No raid data, keeping the previous raid bosses'); }
+    } catch {}
+  }
   await writeFile('data/pokedex.json', JSON.stringify(dex));
   console.log(`Pokédex: ${dex.mons.length} Pokémon, ${Object.keys(dex.moves).length} moves, ${dex.raids.length} raid bosses (${dex.raids.filter(r => !r.id).length} unmatched), raid move numbers: ${dex.sources.pve}`);
 } catch (err) {
